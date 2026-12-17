@@ -1,0 +1,2 @@
+# Groth16 setup cache (proving keys, hundreds of MB); see testdata/groth16/README.md
+/.groth16-cache/

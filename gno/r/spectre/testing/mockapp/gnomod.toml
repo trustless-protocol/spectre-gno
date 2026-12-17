@@ -1,0 +1,2 @@
+module = "gno.land/r/spectre/testing/mockapp"
+gno = "0.9"

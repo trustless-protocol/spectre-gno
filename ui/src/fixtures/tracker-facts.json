@@ -1,0 +1,1707 @@
+[
+ {
+  "name": "gno seq 1 acknowledged (2026-12-13T15:06:33.504Z)",
+  "packet": {
+   "source": "gno",
+   "sourceClient": "spectre-1",
+   "destClient": "gnoland-1",
+   "sequence": "1",
+   "timeoutTimestamp": "1797175171",
+   "tx": {
+    "hash": "X1wiigYnLh1a3dE0E7n/OEMKjStc2Sgft7ukmDTTxJ8=",
+    "height": 653
+   }
+  },
+  "derived": "acknowledged",
+  "tape": {
+   "gno tx {\"hash\":\"X1wiigYnLh1a3dE0E7n/OEMKjStc2Sgft7ukmDTTxJ8=\"}": {
+    "hash": "X1wiigYnLh1a3dE0E7n/OEMKjStc2Sgft7ukmDTTxJ8=",
+    "height": "653",
+    "index": 0,
+    "tx_result": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": "KDEgdWludDY0KQoK",
+      "Events": [
+       {
+        "@type": "/bank.TransferEvent",
+        "from": "g1d598tyfatprdstalqutk62cnzpm3thvyy9mypg",
+        "to": "g1z5wjmr2hx7mqq0qt8mse4hqkr5cvqlp9tp4966",
+        "coins": "1000ugnot"
+       },
+       {
+        "@type": "/tm.Event",
+        "type": "send_packet",
+        "attrs": [
+         {
+          "key": "packet_source_client",
+          "value": "spectre-1"
+         },
+         {
+          "key": "packet_dest_client",
+          "value": "gnoland-1"
+         },
+         {
+          "key": "packet_sequence",
+          "value": "1"
+         },
+         {
+          "key": "packet_timeout_timestamp",
+          "value": "1797175171"
+         },
+         {
+          "key": "encoded_packet_hex",
+          "value": "08011209737065637472652d311a09676e6f6c616e642d312083effad8062a9c040a087472616e7366657212087472616e736665721a0769637332302d31221a6170706c69636174696f6e2f782d736f6c69646974792d6162692ae003000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000003e800000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000000575676e6f74000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d797067000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a307866436439353639416235343039373034374433623531323531303637343832366161663434346436000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "79",
+        "fee_delta": "7900ugnot",
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "122",
+        "fee_delta": "12200ugnot",
+        "pkg_path": "gno.land/r/spectre/transfer"
+       }
+      ],
+      "Log": "msg:0,success:true,log:,events:[]",
+      "Info": ""
+     },
+     "GasWanted": "200000000",
+     "GasUsed": "21660178"
+    },
+    "tx": "Cr0BCgovdm0ubV9jYWxsEq4BCihnMWQ1OTh0eWZhdHByZHN0YWxxdXRrNjJjbnpwbTN0aHZ5eTlteXBnEgkxMDAwdWdub3QiG2duby5sYW5kL3Ivc3BlY3RyZS90cmFuc2ZlcioIVHJhbnNmZXIyBXVnbm90MgQxMDAwMioweGZDZDk1NjlBYjU0MDk3MDQ3RDNiNTEyNTEwNjc0ODI2YWFmNDQ0ZDYyCXNwZWN0cmUtMTIKMTc5NzE3NTE3MTIAEhUIgIjevgESDTEwMDAwMDAwdWdub3Qafgo6ChMvdG0uUHViS2V5U2VjcDI1NmsxEiMKIQIo5vDdYGcEoabCGXvev6NQph3Xp5YxIQucNzANSQU4+hJAA26hSlrKeWww7k5mOn9RHgQHLQkK4c5RbYXE4LROwlU7UhtbSWsZ9uwZKKebDm08p4s9aewcmSj7kSadRQMy8A=="
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAB\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAB",
+     "Value": null,
+     "Proof": null,
+     "Height": "2770"
+    }
+   },
+   "eth eth_call [{\"data\":\"0x7795820ca2b01f6435b534f98dd9946c68563f418087f50453f43067f50a6b5943424548\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x8460e21f73b53d779e4b3291cd35338e92fae9998735f1a0b7150c074c0731a6",
+   "eth eth_call [{\"data\":\"0x7795820cdc00a02ff172a2358983d19002efedbe2a99ffe8c528d76bb7b9b2844d84f893\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0c675a3e1dd568d5cbe2bc1bc1a7d4f6c8580bb8f26620644401e5a3eb3fb60a"
+  }
+ },
+ {
+  "name": "gno seq 2 errorAcknowledged (2026-12-13T15:06:33.511Z)",
+  "packet": {
+   "source": "gno",
+   "sourceClient": "spectre-1",
+   "destClient": "gnoland-1",
+   "sequence": "2",
+   "timeoutTimestamp": "1797175172",
+   "tx": {
+    "hash": "bOywP0wOV6uzh691q8vXVWRu2VKK0fTz1b+pIFy5kVU=",
+    "height": 654
+   }
+  },
+  "derived": "errorAcknowledged",
+  "tape": {
+   "gno tx {\"hash\":\"bOywP0wOV6uzh691q8vXVWRu2VKK0fTz1b+pIFy5kVU=\"}": {
+    "hash": "bOywP0wOV6uzh691q8vXVWRu2VKK0fTz1b+pIFy5kVU=",
+    "height": "654",
+    "index": 0,
+    "tx_result": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": "KDIgdWludDY0KQoK",
+      "Events": [
+       {
+        "@type": "/bank.TransferEvent",
+        "from": "g1d598tyfatprdstalqutk62cnzpm3thvyy9mypg",
+        "to": "g1z5wjmr2hx7mqq0qt8mse4hqkr5cvqlp9tp4966",
+        "coins": "777ugnot"
+       },
+       {
+        "@type": "/tm.Event",
+        "type": "send_packet",
+        "attrs": [
+         {
+          "key": "packet_source_client",
+          "value": "spectre-1"
+         },
+         {
+          "key": "packet_dest_client",
+          "value": "gnoland-1"
+         },
+         {
+          "key": "packet_sequence",
+          "value": "2"
+         },
+         {
+          "key": "packet_timeout_timestamp",
+          "value": "1797175172"
+         },
+         {
+          "key": "encoded_packet_hex",
+          "value": "08021209737065637472652d311a09676e6f6c616e642d312084effad8062afc030a087472616e7366657212087472616e736665721a0769637332302d31221a6170706c69636174696f6e2f782d736f6c69646974792d6162692ac003000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000003090000000000000000000000000000000000000000000000000000000000000180000000000000000000000000000000000000000000000000000000000000000575676e6f74000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d79706700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000126e6f742d616e2d6574682d6164647265737300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "79",
+        "fee_delta": "7900ugnot",
+        "pkg_path": "gno.land/r/spectre/router"
+       }
+      ],
+      "Log": "msg:0,success:true,log:,events:[]",
+      "Info": ""
+     },
+     "GasWanted": "200000000",
+     "GasUsed": "20917333"
+    },
+    "tx": "CqMBCgovdm0ubV9jYWxsEpQBCihnMWQ1OTh0eWZhdHByZHN0YWxxdXRrNjJjbnpwbTN0aHZ5eTlteXBnEgg3Nzd1Z25vdCIbZ25vLmxhbmQvci9zcGVjdHJlL3RyYW5zZmVyKghUcmFuc2ZlcjIFdWdub3QyAzc3NzISbm90LWFuLWV0aC1hZGRyZXNzMglzcGVjdHJlLTEyCjE3OTcxNzUxNzIyABIVCICI3r4BEg0xMDAwMDAwMHVnbm90Gn4KOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiECKObw3WBnBKGmwhl73r+jUKYd16eWMSELnDcwDUkFOPoSQNjNvWoaDxKnvnWPgUIteISVk4fUaiVkK4qdKt1HvwnkMQyFq3Qogowi0RVe3sZ2FMKS6O9fiJNqG/AlsUEDJRg="
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAC\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAC",
+     "Value": null,
+     "Proof": null,
+     "Height": "2770"
+    }
+   },
+   "eth eth_call [{\"data\":\"0x7795820cf9556b9d6b9c05567ea937ba2ea6845ae23d1702843cfa01059ecdf395cfe4c1\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x38ee74e9c8a227260b585204c3d3af033f442062023abc66d8f4e9653a31916a",
+   "eth eth_call [{\"data\":\"0x7795820c35980c4c28fc96cb6e4d33bbfc31b0345b9433c4ffaf3ce111ab5a263ca175f3\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0xe2fb30dfbf7abdeaca82d426534d2b3a9d5444dd2a87fa16d38b77ba1a13ced7"
+  }
+ },
+ {
+  "name": "gno seq 5 timedOut (2026-12-13T15:06:33.528Z)",
+  "packet": {
+   "source": "gno",
+   "sourceClient": "spectre-1",
+   "destClient": "gnoland-1",
+   "sequence": "5",
+   "timeoutTimestamp": "1797173606",
+   "tx": {
+    "hash": "MR+HirHB8u7QDPs4LHVz4G7Fo7aCFqzmIc5eMFwSpQE=",
+    "height": 2146
+   }
+  },
+  "derived": "timedOut",
+  "tape": {
+   "gno tx {\"hash\":\"MR+HirHB8u7QDPs4LHVz4G7Fo7aCFqzmIc5eMFwSpQE=\"}": {
+    "hash": "MR+HirHB8u7QDPs4LHVz4G7Fo7aCFqzmIc5eMFwSpQE=",
+    "height": "2146",
+    "index": 0,
+    "tx_result": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": "KDUgdWludDY0KQoK",
+      "Events": [
+       {
+        "@type": "/bank.TransferEvent",
+        "from": "g1d598tyfatprdstalqutk62cnzpm3thvyy9mypg",
+        "to": "g1z5wjmr2hx7mqq0qt8mse4hqkr5cvqlp9tp4966",
+        "coins": "1000ugnot"
+       },
+       {
+        "@type": "/tm.Event",
+        "type": "send_packet",
+        "attrs": [
+         {
+          "key": "packet_source_client",
+          "value": "spectre-1"
+         },
+         {
+          "key": "packet_dest_client",
+          "value": "gnoland-1"
+         },
+         {
+          "key": "packet_sequence",
+          "value": "5"
+         },
+         {
+          "key": "packet_timeout_timestamp",
+          "value": "1797173606"
+         },
+         {
+          "key": "encoded_packet_hex",
+          "value": "08051209737065637472652d311a09676e6f6c616e642d3120e6e2fad8062a9c040a087472616e7366657212087472616e736665721a0769637332302d31221a6170706c69636174696f6e2f782d736f6c69646974792d6162692ae003000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000003e800000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000000575676e6f74000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d797067000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a307866436439353639416235343039373034374433623531323531303637343832366161663434346436000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "79",
+        "fee_delta": "7900ugnot",
+        "pkg_path": "gno.land/r/spectre/router"
+       }
+      ],
+      "Log": "msg:0,success:true,log:,events:[]",
+      "Info": ""
+     },
+     "GasWanted": "200000000",
+     "GasUsed": "21046977"
+    },
+    "tx": "Cr0BCgovdm0ubV9jYWxsEq4BCihnMWQ1OTh0eWZhdHByZHN0YWxxdXRrNjJjbnpwbTN0aHZ5eTlteXBnEgkxMDAwdWdub3QiG2duby5sYW5kL3Ivc3BlY3RyZS90cmFuc2ZlcioIVHJhbnNmZXIyBXVnbm90MgQxMDAwMioweGZDZDk1NjlBYjU0MDk3MDQ3RDNiNTEyNTEwNjc0ODI2YWFmNDQ0ZDYyCXNwZWN0cmUtMTIKMTc5NzE3MzYwNjIAEhUIgIjevgESDTEwMDAwMDAwdWdub3Qafgo6ChMvdG0uUHViS2V5U2VjcDI1NmsxEiMKIQIo5vDdYGcEoabCGXvev6NQph3Xp5YxIQucNzANSQU4+hJAT1WMg8bsT3EAO0HNXg1WPPemjXujOwSL5JazPSyk5mxhpF7a0KrBK2Jc3nJXP1cmYv9PVKduwnADjFc4yNvOKg=="
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAF\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAF",
+     "Value": null,
+     "Proof": null,
+     "Height": "2770"
+    }
+   },
+   "eth eth_call [{\"data\":\"0x7795820cc039fe2d38b607581b004931436e64ba1fb6d8aac921fc00da6b1bf95562818e\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eth eth_call [{\"data\":\"0x7795820c2f4b773abf1e1f398de082930ae04ce749bd7136b5a71766e60fda5447316a56\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ },
+ {
+  "name": "gno seq 11 sent (2026-12-13T15:15:53.334Z)",
+  "packet": {
+   "source": "gno",
+   "sourceClient": "spectre-1",
+   "destClient": "gnoland-1",
+   "sequence": "11",
+   "timeoutTimestamp": "1797178552",
+   "tx": {
+    "hash": "aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=",
+    "height": 3197
+   }
+  },
+  "derived": "sent",
+  "tape": {
+   "gno tx {\"hash\":\"aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=\"}": {
+    "hash": "aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=",
+    "height": "3197",
+    "index": 0,
+    "tx_result": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": "KDExIHVpbnQ2NCkKCg==",
+      "Events": [
+       {
+        "@type": "/bank.TransferEvent",
+        "from": "g1d598tyfatprdstalqutk62cnzpm3thvyy9mypg",
+        "to": "g1z5wjmr2hx7mqq0qt8mse4hqkr5cvqlp9tp4966",
+        "coins": "1200ugnot"
+       },
+       {
+        "@type": "/tm.Event",
+        "type": "send_packet",
+        "attrs": [
+         {
+          "key": "packet_source_client",
+          "value": "spectre-1"
+         },
+         {
+          "key": "packet_dest_client",
+          "value": "gnoland-1"
+         },
+         {
+          "key": "packet_sequence",
+          "value": "11"
+         },
+         {
+          "key": "packet_timeout_timestamp",
+          "value": "1797178552"
+         },
+         {
+          "key": "encoded_packet_hex",
+          "value": "080b1209737065637472652d311a09676e6f6c616e642d3120b889fbd8062a9c040a087472616e7366657212087472616e736665721a0769637332302d31221a6170706c69636174696f6e2f782d736f6c69646974792d6162692ae003000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000004b000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000000575676e6f74000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d797067000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a307866436439353639416235343039373034374433623531323531303637343832366161663434346436000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "79",
+        "fee_delta": "7900ugnot",
+        "pkg_path": "gno.land/r/spectre/router"
+       }
+      ],
+      "Log": "msg:0,success:true,log:,events:[]",
+      "Info": ""
+     },
+     "GasWanted": "200000000",
+     "GasUsed": "21110944"
+    },
+    "tx": "Cr0BCgovdm0ubV9jYWxsEq4BCihnMWQ1OTh0eWZhdHByZHN0YWxxdXRrNjJjbnpwbTN0aHZ5eTlteXBnEgkxMjAwdWdub3QiG2duby5sYW5kL3Ivc3BlY3RyZS90cmFuc2ZlcioIVHJhbnNmZXIyBXVnbm90MgQxMjAwMioweGZDZDk1NjlBYjU0MDk3MDQ3RDNiNTEyNTEwNjc0ODI2YWFmNDQ0ZDYyCXNwZWN0cmUtMTIKMTc5NzE3ODU1MjIAEhQIgIjevgESDDEwMDAwMDB1Z25vdBp+CjoKEy90bS5QdWJLZXlTZWNwMjU2azESIwohAijm8N1gZwShpsIZe96/o1CmHdenljEhC5w3MA1JBTj6EkCUi05wnHq9Whpj/y+x16puZfTkCVxGib1GH9lE8HtaMxT5i63zyvYuUtNfway5kkhvSq5fjkkwCjmvuRVF+wmM"
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAL\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAL",
+     "Value": "qmv5nLeYXi1eN2Y7dXMv9VdZqo5mpU1EpucGbubjP34=",
+     "Proof": null,
+     "Height": "3197"
+    }
+   },
+   "eth eth_call [{\"data\":\"0x7795820cd11c1c92694c9429802fb679ef414065ea94379d3f97ae63c56cae67aa4fc9fe\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eth eth_call [{\"data\":\"0x7795820c6ab850b450341b516489d743880e85ab8d3612035d81daca05d56d650c7200f9\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ },
+ {
+  "name": "gno seq 11 received (2026-12-13T15:16:07.420Z)",
+  "packet": {
+   "source": "gno",
+   "sourceClient": "spectre-1",
+   "destClient": "gnoland-1",
+   "sequence": "11",
+   "timeoutTimestamp": "1797178552",
+   "tx": {
+    "hash": "aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=",
+    "height": 3197
+   }
+  },
+  "derived": "received",
+  "tape": {
+   "gno tx {\"hash\":\"aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=\"}": {
+    "hash": "aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=",
+    "height": "3197",
+    "index": 0,
+    "tx_result": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": "KDExIHVpbnQ2NCkKCg==",
+      "Events": [
+       {
+        "@type": "/bank.TransferEvent",
+        "from": "g1d598tyfatprdstalqutk62cnzpm3thvyy9mypg",
+        "to": "g1z5wjmr2hx7mqq0qt8mse4hqkr5cvqlp9tp4966",
+        "coins": "1200ugnot"
+       },
+       {
+        "@type": "/tm.Event",
+        "type": "send_packet",
+        "attrs": [
+         {
+          "key": "packet_source_client",
+          "value": "spectre-1"
+         },
+         {
+          "key": "packet_dest_client",
+          "value": "gnoland-1"
+         },
+         {
+          "key": "packet_sequence",
+          "value": "11"
+         },
+         {
+          "key": "packet_timeout_timestamp",
+          "value": "1797178552"
+         },
+         {
+          "key": "encoded_packet_hex",
+          "value": "080b1209737065637472652d311a09676e6f6c616e642d3120b889fbd8062a9c040a087472616e7366657212087472616e736665721a0769637332302d31221a6170706c69636174696f6e2f782d736f6c69646974792d6162692ae003000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000004b000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000000575676e6f74000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d797067000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a307866436439353639416235343039373034374433623531323531303637343832366161663434346436000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "79",
+        "fee_delta": "7900ugnot",
+        "pkg_path": "gno.land/r/spectre/router"
+       }
+      ],
+      "Log": "msg:0,success:true,log:,events:[]",
+      "Info": ""
+     },
+     "GasWanted": "200000000",
+     "GasUsed": "21110944"
+    },
+    "tx": "Cr0BCgovdm0ubV9jYWxsEq4BCihnMWQ1OTh0eWZhdHByZHN0YWxxdXRrNjJjbnpwbTN0aHZ5eTlteXBnEgkxMjAwdWdub3QiG2duby5sYW5kL3Ivc3BlY3RyZS90cmFuc2ZlcioIVHJhbnNmZXIyBXVnbm90MgQxMjAwMioweGZDZDk1NjlBYjU0MDk3MDQ3RDNiNTEyNTEwNjc0ODI2YWFmNDQ0ZDYyCXNwZWN0cmUtMTIKMTc5NzE3ODU1MjIAEhQIgIjevgESDDEwMDAwMDB1Z25vdBp+CjoKEy90bS5QdWJLZXlTZWNwMjU2azESIwohAijm8N1gZwShpsIZe96/o1CmHdenljEhC5w3MA1JBTj6EkCUi05wnHq9Whpj/y+x16puZfTkCVxGib1GH9lE8HtaMxT5i63zyvYuUtNfway5kkhvSq5fjkkwCjmvuRVF+wmM"
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAL\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAL",
+     "Value": "qmv5nLeYXi1eN2Y7dXMv9VdZqo5mpU1EpucGbubjP34=",
+     "Proof": null,
+     "Height": "3207"
+    }
+   },
+   "eth eth_call [{\"data\":\"0x7795820c6ab850b450341b516489d743880e85ab8d3612035d81daca05d56d650c7200f9\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x5401b830a3a6b6e461b3e08e8c13c6885b5388e99df3c340fdc15e42a7f6261d",
+   "eth eth_call [{\"data\":\"0x7795820cd11c1c92694c9429802fb679ef414065ea94379d3f97ae63c56cae67aa4fc9fe\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x8460e21f73b53d779e4b3291cd35338e92fae9998735f1a0b7150c074c0731a6"
+  }
+ },
+ {
+  "name": "gno seq 11 acknowledged (2026-12-13T15:19:01.177Z)",
+  "packet": {
+   "source": "gno",
+   "sourceClient": "spectre-1",
+   "destClient": "gnoland-1",
+   "sequence": "11",
+   "timeoutTimestamp": "1797178552",
+   "tx": {
+    "hash": "aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=",
+    "height": 3197
+   }
+  },
+  "derived": "acknowledged",
+  "tape": {
+   "gno tx {\"hash\":\"aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=\"}": {
+    "hash": "aJUtsslLS1ZaIgLHN9SOykJoOU2qF54QgEcFk3yTHDA=",
+    "height": "3197",
+    "index": 0,
+    "tx_result": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": "KDExIHVpbnQ2NCkKCg==",
+      "Events": [
+       {
+        "@type": "/bank.TransferEvent",
+        "from": "g1d598tyfatprdstalqutk62cnzpm3thvyy9mypg",
+        "to": "g1z5wjmr2hx7mqq0qt8mse4hqkr5cvqlp9tp4966",
+        "coins": "1200ugnot"
+       },
+       {
+        "@type": "/tm.Event",
+        "type": "send_packet",
+        "attrs": [
+         {
+          "key": "packet_source_client",
+          "value": "spectre-1"
+         },
+         {
+          "key": "packet_dest_client",
+          "value": "gnoland-1"
+         },
+         {
+          "key": "packet_sequence",
+          "value": "11"
+         },
+         {
+          "key": "packet_timeout_timestamp",
+          "value": "1797178552"
+         },
+         {
+          "key": "encoded_packet_hex",
+          "value": "080b1209737065637472652d311a09676e6f6c616e642d3120b889fbd8062a9c040a087472616e7366657212087472616e736665721a0769637332302d31221a6170706c69636174696f6e2f782d736f6c69646974792d6162692ae003000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000004b000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000000575676e6f74000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d797067000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a307866436439353639416235343039373034374433623531323531303637343832366161663434346436000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "79",
+        "fee_delta": "7900ugnot",
+        "pkg_path": "gno.land/r/spectre/router"
+       }
+      ],
+      "Log": "msg:0,success:true,log:,events:[]",
+      "Info": ""
+     },
+     "GasWanted": "200000000",
+     "GasUsed": "21110944"
+    },
+    "tx": "Cr0BCgovdm0ubV9jYWxsEq4BCihnMWQ1OTh0eWZhdHByZHN0YWxxdXRrNjJjbnpwbTN0aHZ5eTlteXBnEgkxMjAwdWdub3QiG2duby5sYW5kL3Ivc3BlY3RyZS90cmFuc2ZlcioIVHJhbnNmZXIyBXVnbm90MgQxMjAwMioweGZDZDk1NjlBYjU0MDk3MDQ3RDNiNTEyNTEwNjc0ODI2YWFmNDQ0ZDYyCXNwZWN0cmUtMTIKMTc5NzE3ODU1MjIAEhQIgIjevgESDDEwMDAwMDB1Z25vdBp+CjoKEy90bS5QdWJLZXlTZWNwMjU2azESIwohAijm8N1gZwShpsIZe96/o1CmHdenljEhC5w3MA1JBTj6EkCUi05wnHq9Whpj/y+x16puZfTkCVxGib1GH9lE8HtaMxT5i63zyvYuUtNfway5kkhvSq5fjkkwCjmvuRVF+wmM"
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAL\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAL",
+     "Value": null,
+     "Proof": null,
+     "Height": "3339"
+    }
+   },
+   "eth eth_call [{\"data\":\"0x7795820c6ab850b450341b516489d743880e85ab8d3612035d81daca05d56d650c7200f9\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x5401b830a3a6b6e461b3e08e8c13c6885b5388e99df3c340fdc15e42a7f6261d",
+   "eth eth_call [{\"data\":\"0x7795820cd11c1c92694c9429802fb679ef414065ea94379d3f97ae63c56cae67aa4fc9fe\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x8460e21f73b53d779e4b3291cd35338e92fae9998735f1a0b7150c074c0731a6"
+  }
+ },
+ {
+  "name": "eth seq 1 acknowledged (2026-12-13T15:22:45.074Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "1",
+   "timeoutTimestamp": "1797254377",
+   "tx": {
+    "hash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+    "height": 144
+   }
+  },
+  "derived": "acknowledged",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f\"]": {
+    "blockHash": "0xb8a56e93d455553e391c8c42576b2d557f72db2a919c6be7cac718881a76d008",
+    "blockNumber": "0x90",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x69b65",
+    "effectiveGasPrice": "0xa",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x69b65",
+    "logs": [
+     {
+      "address": "0x6d1e5d6400e8013218e4329250d42e2fe7aef9c6",
+      "topics": [
+       "0x1cf3b03a6cf19fa2baba4df148e9dcabedea7f8a5c07840e207e5c089be95d3e",
+       "0x00000000000000000000000031f5dcb85b88cc15c897d9be4242fb1ffac58929"
+      ],
+      "data": "0x",
+      "blockNumber": "0x90",
+      "transactionHash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+      "transactionIndex": "0x0",
+      "blockHash": "0xb8a56e93d455553e391c8c42576b2d557f72db2a919c6be7cac718881a76d008",
+      "blockTimestamp": "0x6b1ea97f",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x6d1e5d6400e8013218e4329250d42e2fe7aef9c6",
+      "topics": [
+       "0x2f658b440c35314f52658ea8a740e05b284cdc84dc9ae01e891f21b8933e7cad"
+      ],
+      "data": "0x0000000000000000000000003ff5c6f07cc945f3a5f904e47729f38ba8ea3dcc",
+      "blockNumber": "0x90",
+      "transactionHash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+      "transactionIndex": "0x0",
+      "blockHash": "0xb8a56e93d455553e391c8c42576b2d557f72db2a919c6be7cac718881a76d008",
+      "blockTimestamp": "0x6b1ea97f",
+      "logIndex": "0x1",
+      "removed": false
+     },
+     {
+      "address": "0x6d1e5d6400e8013218e4329250d42e2fe7aef9c6",
+      "topics": [
+       "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "blockNumber": "0x90",
+      "transactionHash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+      "transactionIndex": "0x0",
+      "blockHash": "0xb8a56e93d455553e391c8c42576b2d557f72db2a919c6be7cac718881a76d008",
+      "blockTimestamp": "0x6b1ea97f",
+      "logIndex": "0x2",
+      "removed": false
+     },
+     {
+      "address": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+      "topics": [
+       "0xd71bcf9347e4c440706076986a93115883dc9a480f43ec5d00610402a437be65",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x",
+      "blockNumber": "0x90",
+      "transactionHash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+      "transactionIndex": "0x0",
+      "blockHash": "0xb8a56e93d455553e391c8c42576b2d557f72db2a919c6be7cac718881a76d008",
+      "blockTimestamp": "0x6b1ea97f",
+      "logIndex": "0x3",
+      "removed": false
+     },
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000000000003e8",
+      "blockNumber": "0x90",
+      "transactionHash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+      "transactionIndex": "0x0",
+      "blockHash": "0xb8a56e93d455553e391c8c42576b2d557f72db2a919c6be7cac718881a76d008",
+      "blockTimestamp": "0x6b1ea97f",
+      "logIndex": "0x4",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x0000000000000000000000000000000000000000000000000000000000000001"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1fece900000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d6162690000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000003e800000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a30786663643935363961623534303937303437643362353132353130363734383236616166343434643600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d7970670000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x90",
+      "transactionHash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+      "transactionIndex": "0x0",
+      "blockHash": "0xb8a56e93d455553e391c8c42576b2d557f72db2a919c6be7cac718881a76d008",
+      "blockTimestamp": "0x6b1ea97f",
+      "logIndex": "0x5",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000048000000000800000000000000000000000000000000000000000000000000000800000000000000000000400000000000002000000040000000000400000000000000008001000000000000000040000000000000000000000000000000000000000000200000400000000080000000000001010000000000000400000000001000800208000080008000000000080080000002000002000000400104000000000000100000000000020000000000000200000000000000000000002000000000000100000000000000000000004000100800040000042000000000000400040000008000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xef9fe1f96bb4416506fdf3a3b00528e1be857d6bd6a521bb18cc5fd23f46307f",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820cf823e8db2e0e5bab3135fb5d58f47537b4c0a3ecd80aefa56f441f1b00e431f4\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAB\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAB",
+     "Value": "Ag==",
+     "Proof": null,
+     "Height": "3510"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAB\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAB",
+     "Value": "hGDiH3O1PXeeSzKRzTUzjpL66ZmHNfGgtxUMB0wHMaY=",
+     "Proof": null,
+     "Height": "3510"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 2 errorAcknowledged (2026-12-13T15:22:45.083Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "2",
+   "timeoutTimestamp": "1797254383",
+   "tx": {
+    "hash": "0xa8bf8ae734aaf4fc97d31f9955c12e64dd9d1d1a1613c23c617ae9097fcd28a8",
+    "height": 145
+   }
+  },
+  "derived": "errorAcknowledged",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xa8bf8ae734aaf4fc97d31f9955c12e64dd9d1d1a1613c23c617ae9097fcd28a8\"]": {
+    "blockHash": "0x44b6a14c65b92ae342b0695a5efef03f9a9fe03cdf2d77b22ec4904aae5881a3",
+    "blockNumber": "0x91",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a22b",
+    "effectiveGasPrice": "0x9",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a22b",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000309",
+      "blockNumber": "0x91",
+      "transactionHash": "0xa8bf8ae734aaf4fc97d31f9955c12e64dd9d1d1a1613c23c617ae9097fcd28a8",
+      "transactionIndex": "0x0",
+      "blockHash": "0x44b6a14c65b92ae342b0695a5efef03f9a9fe03cdf2d77b22ec4904aae5881a3",
+      "blockTimestamp": "0x6b1ea985",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x0000000000000000000000000000000000000000000000000000000000000002"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1fecef00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d61626900000000000000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000030900000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a3078666364393536396162353430393730343764336235313235313036373438323661616634343464360000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000116e6f742d612d676e6f2d616464726573730000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x91",
+      "transactionHash": "0xa8bf8ae734aaf4fc97d31f9955c12e64dd9d1d1a1613c23c617ae9097fcd28a8",
+      "transactionIndex": "0x0",
+      "blockHash": "0x44b6a14c65b92ae342b0695a5efef03f9a9fe03cdf2d77b22ec4904aae5881a3",
+      "blockTimestamp": "0x6b1ea985",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x04000000000000008000000000000000000000000000000000000000000000000000000000000000800000000000000000000400000000000002000000000000000000400000000000000008000000000000000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000000000000000000000000000000000000000000400004000000000000100000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002000000000000000040000000000000000000000000008010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xa8bf8ae734aaf4fc97d31f9955c12e64dd9d1d1a1613c23c617ae9097fcd28a8",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820cdb5956e10d858918c9e0e2b6195522d10c8ae4f9e08c463c1b6ed6450bca9136\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAC\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAC",
+     "Value": "Ag==",
+     "Proof": null,
+     "Height": "3510"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAC\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAC",
+     "Value": "4vsw3796verKgtQmU00rOp1URN0qh/oW04t3uhoTztc=",
+     "Proof": null,
+     "Height": "3510"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 5 timedOut (2026-12-13T15:22:45.103Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "5",
+   "timeoutTimestamp": "1797173866",
+   "tx": {
+    "hash": "0x3422eb222f8fb31fe04fe639fab4e4f4a011e4400114203d27f6fa853dd2a209",
+    "height": 518
+   }
+  },
+  "derived": "timedOut",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0x3422eb222f8fb31fe04fe639fab4e4f4a011e4400114203d27f6fa853dd2a209\"]": {
+    "blockHash": "0x61732583fbd612dc5e70fe062500704739714c05c2448086eee45695ccf4d437",
+    "blockNumber": "0x206",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a4fa",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a4fa",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000000000003e8",
+      "blockNumber": "0x206",
+      "transactionHash": "0x3422eb222f8fb31fe04fe639fab4e4f4a011e4400114203d27f6fa853dd2a209",
+      "transactionIndex": "0x0",
+      "blockHash": "0x61732583fbd612dc5e70fe062500704739714c05c2448086eee45695ccf4d437",
+      "blockTimestamp": "0x6b1eb243",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x0000000000000000000000000000000000000000000000000000000000000005"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1eb26a00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d6162690000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000003e800000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a30786663643935363961623534303937303437643362353132353130363734383236616166343434643600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d7970670000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x206",
+      "transactionHash": "0x3422eb222f8fb31fe04fe639fab4e4f4a011e4400114203d27f6fa853dd2a209",
+      "transactionIndex": "0x0",
+      "blockHash": "0x61732583fbd612dc5e70fe062500704739714c05c2448086eee45695ccf4d437",
+      "blockTimestamp": "0x6b1eb243",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008000000000000000000000000000000000000000000000000000000000000000800000000000000000000400000000000002000000000000000010400000000000000008000000000000000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000001000000800000000000000000000000000000400004000000000000000000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002000000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0x3422eb222f8fb31fe04fe639fab4e4f4a011e4400114203d27f6fa853dd2a209",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820c831e4d513f9b8af796c0a3167a1e458f1209b4c3626eea1df33b1691ecd36a46\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAF\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAF",
+     "Value": null,
+     "Proof": null,
+     "Height": "3510"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAF\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAF",
+     "Value": null,
+     "Proof": null,
+     "Height": "3510"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 12 sent (2026-12-13T15:35:40.319Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "12",
+   "timeoutTimestamp": "1797179727",
+   "tx": {
+    "hash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+    "height": 903
+   }
+  },
+  "derived": "sent",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e\"]": {
+    "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+    "blockNumber": "0x387",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a52a",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a52a",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000005543df729c000",
+      "blockNumber": "0x387",
+      "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+      "transactionIndex": "0x0",
+      "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+      "blockTimestamp": "0x6b1ebb49",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x000000000000000000000000000000000000000000000000000000000000000c"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1ec94f00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d6162690000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000005543df729c00000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a30786663643935363961623534303937303437643362353132353130363734383236616166343434643600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d7970670000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x387",
+      "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+      "transactionIndex": "0x0",
+      "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+      "blockTimestamp": "0x6b1ebb49",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008000000000000000000002000000000000000000000000000000000000000200800000000000000000000400000000000002000000000000000000400000000000000008000000000000000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000000000000000000000000000000000000000000400004000000000000000000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002200000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820cb1984955bfd16261639091eda49c41633ba996145b3468bcb3a88f04291ec42c\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0480f2af3578c2c691f9ebffc9f11f565f463b9d5b50bae140d41abf9686db06",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAM\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAM",
+     "Value": null,
+     "Proof": null,
+     "Height": "4104"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAM\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAM",
+     "Value": null,
+     "Proof": null,
+     "Height": "4104"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 13 sent (2026-12-13T15:35:52.404Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "13",
+   "timeoutTimestamp": "1797179739",
+   "tx": {
+    "hash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+    "height": 905
+   }
+  },
+  "derived": "sent",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290\"]": {
+    "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+    "blockNumber": "0x389",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a25b",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a25b",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000027ca57357c000",
+      "blockNumber": "0x389",
+      "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+      "transactionIndex": "0x0",
+      "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+      "blockTimestamp": "0x6b1ebb55",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x000000000000000000000000000000000000000000000000000000000000000d"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1ec95b00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d61626900000000000000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000027ca57357c00000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a3078666364393536396162353430393730343764336235313235313036373438323661616634343464360000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000116e6f742d612d676e6f2d616464726573730000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x389",
+      "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+      "transactionIndex": "0x0",
+      "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+      "blockTimestamp": "0x6b1ebb55",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008040000000000000000000000000000000000000000000000000000000000000800000000000000000000400000000000002000000000000000000400000000000000008000000000002000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000000000000000000000000000000000000000000400004000000000000000000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002020000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820c721c093862cd67806ce5b4c69af5e2ec04280bcc7b84e89ad00d2eb4b617a07a\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x8649705255b646079f3e9e3440dfe1d343bae2012cc190ef0e2fba0941798075",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAN\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAN",
+     "Value": null,
+     "Proof": null,
+     "Height": "4113"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAN\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAN",
+     "Value": null,
+     "Proof": null,
+     "Height": "4113"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 12 received (2026-12-13T15:38:15.846Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "12",
+   "timeoutTimestamp": "1797179727",
+   "tx": {
+    "hash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+    "height": 903
+   }
+  },
+  "derived": "received",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e\"]": {
+    "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+    "blockNumber": "0x387",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a52a",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a52a",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000005543df729c000",
+      "blockNumber": "0x387",
+      "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+      "transactionIndex": "0x0",
+      "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+      "blockTimestamp": "0x6b1ebb49",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x000000000000000000000000000000000000000000000000000000000000000c"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1ec94f00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d6162690000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000005543df729c00000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a30786663643935363961623534303937303437643362353132353130363734383236616166343434643600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d7970670000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x387",
+      "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+      "transactionIndex": "0x0",
+      "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+      "blockTimestamp": "0x6b1ebb49",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008000000000000000000002000000000000000000000000000000000000000200800000000000000000000400000000000002000000000000000000400000000000000008000000000000000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000000000000000000000000000000000000000000400004000000000000000000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002200000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820cb1984955bfd16261639091eda49c41633ba996145b3468bcb3a88f04291ec42c\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0480f2af3578c2c691f9ebffc9f11f565f463b9d5b50bae140d41abf9686db06",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAM\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAM",
+     "Value": "Ag==",
+     "Proof": null,
+     "Height": "4224"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAM\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAM",
+     "Value": "hGDiH3O1PXeeSzKRzTUzjpL66ZmHNfGgtxUMB0wHMaY=",
+     "Proof": null,
+     "Height": "4224"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 13 received (2026-12-13T15:38:25.962Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "13",
+   "timeoutTimestamp": "1797179739",
+   "tx": {
+    "hash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+    "height": 905
+   }
+  },
+  "derived": "received",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290\"]": {
+    "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+    "blockNumber": "0x389",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a25b",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a25b",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000027ca57357c000",
+      "blockNumber": "0x389",
+      "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+      "transactionIndex": "0x0",
+      "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+      "blockTimestamp": "0x6b1ebb55",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x000000000000000000000000000000000000000000000000000000000000000d"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1ec95b00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d61626900000000000000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000027ca57357c00000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a3078666364393536396162353430393730343764336235313235313036373438323661616634343464360000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000116e6f742d612d676e6f2d616464726573730000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x389",
+      "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+      "transactionIndex": "0x0",
+      "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+      "blockTimestamp": "0x6b1ebb55",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008040000000000000000000000000000000000000000000000000000000000000800000000000000000000400000000000002000000000000000000400000000000000008000000000002000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000000000000000000000000000000000000000000400004000000000000000000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002020000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820c721c093862cd67806ce5b4c69af5e2ec04280bcc7b84e89ad00d2eb4b617a07a\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x8649705255b646079f3e9e3440dfe1d343bae2012cc190ef0e2fba0941798075",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAN\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAN",
+     "Value": "Ag==",
+     "Proof": null,
+     "Height": "4231"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAN\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAN",
+     "Value": "4vsw3796verKgtQmU00rOp1URN0qh/oW04t3uhoTztc=",
+     "Proof": null,
+     "Height": "4231"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 12 acknowledged (2026-12-13T15:38:38.056Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "12",
+   "timeoutTimestamp": "1797179727",
+   "tx": {
+    "hash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+    "height": 903
+   }
+  },
+  "derived": "acknowledged",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e\"]": {
+    "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+    "blockNumber": "0x387",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a52a",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a52a",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000005543df729c000",
+      "blockNumber": "0x387",
+      "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+      "transactionIndex": "0x0",
+      "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+      "blockTimestamp": "0x6b1ebb49",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x000000000000000000000000000000000000000000000000000000000000000c"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1ec94f00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d6162690000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000005543df729c00000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a30786663643935363961623534303937303437643362353132353130363734383236616166343434643600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d7970670000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x387",
+      "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+      "transactionIndex": "0x0",
+      "blockHash": "0xa010ae488f53a863e605af6af73d8f27ea18b6b773015219acdc94a824e59d16",
+      "blockTimestamp": "0x6b1ebb49",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008000000000000000000002000000000000000000000000000000000000000200800000000000000000000400000000000002000000000000000000400000000000000008000000000000000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000000000000000000000000000000000000000000400004000000000000000000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002200000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xba2cbe27e01838ef6422c855eed7d21a895adc6570b4336dcea575d5320ac34e",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820cb1984955bfd16261639091eda49c41633ba996145b3468bcb3a88f04291ec42c\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAM\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAM",
+     "Value": "Ag==",
+     "Proof": null,
+     "Height": "4240"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAM\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAM",
+     "Value": "hGDiH3O1PXeeSzKRzTUzjpL66ZmHNfGgtxUMB0wHMaY=",
+     "Proof": null,
+     "Height": "4240"
+    }
+   }
+  }
+ },
+ {
+  "name": "eth seq 13 errorAcknowledged (2026-12-13T15:38:49.318Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "13",
+   "timeoutTimestamp": "1797179739",
+   "tx": {
+    "hash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+    "height": 905
+   }
+  },
+  "derived": "errorAcknowledged",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290\"]": {
+    "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+    "blockNumber": "0x389",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2a25b",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2a25b",
+    "logs": [
+     {
+      "address": "0x96a6724f03966b5702a61ae5ac34d8ac3926a74d",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000027ca57357c000",
+      "blockNumber": "0x389",
+      "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+      "transactionIndex": "0x0",
+      "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+      "blockTimestamp": "0x6b1ebb55",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x000000000000000000000000000000000000000000000000000000000000000d"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1ec95b00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d61626900000000000000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000027ca57357c00000000000000000000000000000000000000000000000000000000000000001a0000000000000000000000000000000000000000000000000000000000000002a30783936613637323466303339363662353730326136316165356163333464386163333932366137346400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a3078666364393536396162353430393730343764336235313235313036373438323661616634343464360000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000116e6f742d612d676e6f2d616464726573730000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x389",
+      "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+      "transactionIndex": "0x0",
+      "blockHash": "0xe8907a07fbc24d2f94aa58449f3486fbfb9ff80322c9a853ac283d0cb72b9602",
+      "blockTimestamp": "0x6b1ebb55",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008040000000000000000000000000000000000000000000000000000000000000800000000000000000000400000000000002000000000000000000400000000000000008000000000002000000000000000000000000000000000000000000000000000200000000000000080000000000000010000000000000400000000001000000200000000000000000000000000000000000000000000400004000000000000000000000000000000000000000200000000000000000000002000000000000000000000000000000000000000100000040000002020000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0xfe30921ed8a13d114d875bf343a5b5d6249bce62a6aa5c61b4303ca49ae78290",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820c721c093862cd67806ce5b4c69af5e2ec04280bcc7b84e89ad00d2eb4b617a07a\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAN\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAN",
+     "Value": "4vsw3796verKgtQmU00rOp1URN0qh/oW04t3uhoTztc=",
+     "Proof": null,
+     "Height": "4249"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAN\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAN",
+     "Value": "Ag==",
+     "Proof": null,
+     "Height": "4249"
+    }
+   }
+  }
+ },
+ {
+  "name": "gno seq 14 acknowledged (2026-12-13T15:41:42.391Z)",
+  "packet": {
+   "source": "gno",
+   "sourceClient": "spectre-1",
+   "destClient": "gnoland-1",
+   "sequence": "14",
+   "timeoutTimestamp": "1797179930",
+   "tx": {
+    "hash": "3J8CiQppo4pb01f3Ig+0abSkXxeauNueZwxaY9MgLNA=",
+    "height": 4252
+   }
+  },
+  "derived": "acknowledged",
+  "tape": {
+   "gno tx {\"hash\":\"3J8CiQppo4pb01f3Ig+0abSkXxeauNueZwxaY9MgLNA=\"}": {
+    "hash": "3J8CiQppo4pb01f3Ig+0abSkXxeauNueZwxaY9MgLNA=",
+    "height": "4252",
+    "index": 0,
+    "tx_result": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": "KDE0IHVpbnQ2NCkKCg==",
+      "Events": [
+       {
+        "@type": "/tm.Event",
+        "type": "Transfer",
+        "attrs": [
+         {
+          "key": "token",
+          "value": "gno.land/r/spectre/transfer.IBC.0000001"
+         },
+         {
+          "key": "from",
+          "value": "g1d598tyfatprdstalqutk62cnzpm3thvyy9mypg"
+         },
+         {
+          "key": "to",
+          "value": ""
+         },
+         {
+          "key": "value",
+          "value": "1500000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/p/nt/grc20/v0"
+       },
+       {
+        "@type": "/tm.Event",
+        "type": "send_packet",
+        "attrs": [
+         {
+          "key": "packet_source_client",
+          "value": "spectre-1"
+         },
+         {
+          "key": "packet_dest_client",
+          "value": "gnoland-1"
+         },
+         {
+          "key": "packet_sequence",
+          "value": "14"
+         },
+         {
+          "key": "packet_timeout_timestamp",
+          "value": "1797179930"
+         },
+         {
+          "key": "encoded_packet_hex",
+          "value": "080e1209737065637472652d311a09676e6f6c616e642d31209a94fbd8062abc040a087472616e7366657212087472616e736665721a0769637332302d31221a6170706c69636174696f6e2f782d736f6c69646974792d6162692a8004000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000000000000000000000005543df729c00000000000000000000000000000000000000000000000000000000000000001c0000000000000000000000000000000000000000000000000000000000000003d7472616e736665722f737065637472652d312f307839366136373234663033393636623537303261363161653561633334643861633339323661373464000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d797067000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a307866436439353639416235343039373034374433623531323531303637343832366161663434346436000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+         }
+        ],
+        "pkg_path": "gno.land/r/spectre/router"
+       },
+       {
+        "@type": "/tm.StorageDepositEvent",
+        "bytes_delta": "79",
+        "fee_delta": "7900ugnot",
+        "pkg_path": "gno.land/r/spectre/router"
+       }
+      ],
+      "Log": "msg:0,success:true,log:,events:[]",
+      "Info": ""
+     },
+     "GasWanted": "200000000",
+     "GasUsed": "22323185"
+    },
+    "tx": "Cv0BCgovdm0ubV9jYWxsEu4BCihnMWQ1OTh0eWZhdHByZHN0YWxxdXRrNjJjbnpwbTN0aHZ5eTlteXBnIhtnbm8ubGFuZC9yL3NwZWN0cmUvdHJhbnNmZXIqCFRyYW5zZmVyMkRpYmMvQjc5RENBNDhCNjBGRDA4RDQzN0I4REFEOUMyRDhDNzAxODNDMzY0MDI4NDREMTY0NUNFN0U5QkFBNERDODMzOTIQMTUwMDAwMDAwMDAwMDAwMDIqMHhmQ2Q5NTY5QWI1NDA5NzA0N0QzYjUxMjUxMDY3NDgyNmFhZjQ0NGQ2MglzcGVjdHJlLTEyCjE3OTcxNzk5MzAyABIUCICI3r4BEgwxMDAwMDAwdWdub3Qafgo6ChMvdG0uUHViS2V5U2VjcDI1NmsxEiMKIQIo5vDdYGcEoabCGXvev6NQph3Xp5YxIQucNzANSQU4+hJA5mft2tSmiWPZQgl6X5Ma+M5GdQhDgz53gPDFjiBrKLUKVSDz4oahIN4acWw6M61GWR1694OYC2aqUakStDP5zw=="
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAO\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAQAAAAAAAAAO",
+     "Value": null,
+     "Proof": null,
+     "Height": "4382"
+    }
+   },
+   "eth eth_call [{\"data\":\"0x7795820c3e0cc34f68c69c0e2f9a20f059cebaf653fc511796f8e61fcc7d9246a4c3d7a8\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0xffb3d16835de6f4a73d660ea1c11fffc35d6d34ba12f4b3d210dc1929fb1c58e",
+   "eth eth_call [{\"data\":\"0x7795820c33fb977dbacdce55f1f5722e59d11815748b8c0d76c6dc359652bd969c7d8c22\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x8460e21f73b53d779e4b3291cd35338e92fae9998735f1a0b7150c074c0731a6"
+  }
+ },
+ {
+  "name": "eth seq 14 acknowledged (2026-12-13T15:41:56.471Z)",
+  "packet": {
+   "source": "eth",
+   "sourceClient": "gnoland-1",
+   "destClient": "spectre-1",
+   "sequence": "14",
+   "timeoutTimestamp": "1797179932",
+   "tx": {
+    "hash": "0x51d903ee4bc86c0ee387e13298c90420275d016adfe02473ff614fdd7ac3e63c",
+    "height": 937
+   }
+  },
+  "derived": "acknowledged",
+  "tape": {
+   "eth eth_getTransactionReceipt [\"0x51d903ee4bc86c0ee387e13298c90420275d016adfe02473ff614fdd7ac3e63c\"]": {
+    "blockHash": "0x5f40b24590e899e528dc3d65feb68d7a6eaa71ab86a8842a8590ce257f193b1f",
+    "blockNumber": "0x3a9",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x2e2ae",
+    "effectiveGasPrice": "0x8",
+    "from": "0xfcd9569ab54097047d3b512510674826aaf444d6",
+    "gasUsed": "0x2e2ae",
+    "logs": [
+     {
+      "address": "0x016fee16f55bcd364312a7b84563e7df94b95ae2",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x000000000000000000000000fcd9569ab54097047d3b512510674826aaf444d6",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000000001e8480",
+      "blockNumber": "0x3a9",
+      "transactionHash": "0x51d903ee4bc86c0ee387e13298c90420275d016adfe02473ff614fdd7ac3e63c",
+      "transactionIndex": "0x0",
+      "blockHash": "0x5f40b24590e899e528dc3d65feb68d7a6eaa71ab86a8842a8590ce257f193b1f",
+      "blockTimestamp": "0x6b1ebc15",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x016fee16f55bcd364312a7b84563e7df94b95ae2",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x0000000000000000000000006d1e5d6400e8013218e4329250d42e2fe7aef9c6",
+       "0x0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000000001e8480",
+      "blockNumber": "0x3a9",
+      "transactionHash": "0x51d903ee4bc86c0ee387e13298c90420275d016adfe02473ff614fdd7ac3e63c",
+      "transactionIndex": "0x0",
+      "blockHash": "0x5f40b24590e899e528dc3d65feb68d7a6eaa71ab86a8842a8590ce257f193b1f",
+      "blockTimestamp": "0x6b1ebc15",
+      "logIndex": "0x1",
+      "removed": false
+     },
+     {
+      "address": "0x885d37e4cf064654d11566aeb12a057cac3919fa",
+      "topics": [
+       "0xab3a4458a269be61dfa43faa33aa7b1f5d570716f83ad078bc2ba5dab039abae",
+       "0xcd0827d8a020898b58eeb1bf818efd2c482c10d542988ed3920bd413e1b7edbc",
+       "0x000000000000000000000000000000000000000000000000000000000000000e"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000006b1eca1c00000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000009676e6f6c616e642d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009737065637472652d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000087472616e7366657200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087472616e73666572000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000769637332302d3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001a6170706c69636174696f6e2f782d736f6c69646974792d61626900000000000000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000001e848000000000000000000000000000000000000000000000000000000000000001a000000000000000000000000000000000000000000000000000000000000000187472616e736665722f676e6f6c616e642d312f75676e6f740000000000000000000000000000000000000000000000000000000000000000000000000000002a30786663643935363961623534303937303437643362353132353130363734383236616166343434643600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002867316435393874796661747072647374616c7175746b3632636e7a706d337468767979396d7970670000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "0x3a9",
+      "transactionHash": "0x51d903ee4bc86c0ee387e13298c90420275d016adfe02473ff614fdd7ac3e63c",
+      "transactionIndex": "0x0",
+      "blockHash": "0x5f40b24590e899e528dc3d65feb68d7a6eaa71ab86a8842a8590ce257f193b1f",
+      "blockTimestamp": "0x6b1ebc15",
+      "logIndex": "0x2",
+      "removed": false
+     }
+    ],
+    "logsBloom": "0x00000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000002000000000000000000000000000800000008000000000000000000000000000000000000000000000000020000000000000200000800000001080000000000000010000000000000400000000000000000200000000008000000000000000000000000000000000400004000000000000000000000000000000000000020200000000000000000000002000000000000000000000000000000000000040100000040000022000000000000000040000000000000000000000000000010000000000000000000",
+    "status": "0x1",
+    "to": "0x0c3f497a207ab01262d4c1bd74dd86c7028003b7",
+    "transactionHash": "0x51d903ee4bc86c0ee387e13298c90420275d016adfe02473ff614fdd7ac3e63c",
+    "transactionIndex": "0x0",
+    "type": "0x2"
+   },
+   "eth eth_call [{\"data\":\"0x7795820c9dc91e7ed26cd2bd61e96697de03200360a30fa5253f5bf4fc61786a1a7b9efb\",\"to\":\"0x885d37e4cf064654d11566aeb12a057cac3919fa\"},\"latest\"]": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAO\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAwAAAAAAAAAO",
+     "Value": "hGDiH3O1PXeeSzKRzTUzjpL66ZmHNfGgtxUMB0wHMaY=",
+     "Proof": null,
+     "Height": "4392"
+    }
+   },
+   "gno abci_query {\"path\":\".store/main/key\",\"data\":\"L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAO\"}": {
+    "response": {
+     "ResponseBase": {
+      "Error": null,
+      "Data": null,
+      "Events": null,
+      "Log": "",
+      "Info": ""
+     },
+     "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6c3BlY3RyZS0xAgAAAAAAAAAO",
+     "Value": "Ag==",
+     "Proof": null,
+     "Height": "4392"
+    }
+   }
+  }
+ }
+]

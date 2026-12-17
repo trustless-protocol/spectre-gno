@@ -1,0 +1,23 @@
+{
+ "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+ "blocks": [
+  {
+   "hash": "0x6b0ee3ad7bd1b06fb6ae5927008e5d66b423b326afd5137b3cf01cead580f47a",
+   "number": 12331277,
+   "state_root": "0x8f09576147d73e19623a4562f1e949a75fffefbf03af8f7466c0c0ab40d247b0",
+   "timestamp": 1797193044
+  },
+  {
+   "hash": "0x04ff8a4799851938da7575650c2e22dc70a4386e7aea0d4401482eb94a58bc7e",
+   "number": 12335765,
+   "state_root": "0x5c46fe98d72c2dc5f57b78a023fec38e7ce63a44b78637ec07d363eb2eb8954e",
+   "timestamp": 1797249468
+  },
+  {
+   "hash": "0x79c6e7cf7e29f5f6b9462b971572675817deea99f806fb2eb73d6720f083f31f",
+   "number": 12335797,
+   "state_root": "0x1830ed0725036895ef01978e52b8a4a86588b073a9dd2c410c42a227d88318f3",
+   "timestamp": 1797249876
+  }
+ ]
+}

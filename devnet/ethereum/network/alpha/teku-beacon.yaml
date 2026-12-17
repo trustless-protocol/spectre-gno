@@ -1,0 +1,20 @@
+# Shared Teku beacon-node options (per-node key and static peers are set in
+# docker-compose.yml). Validators run in the separate validator client.
+network: "/out/metadata/config.yaml"
+initial-state: "/out/metadata/genesis.ssz"
+data-path: "/data"
+# Archive: historical BeaconState reads via /eth/v2/debug/beacon/states/{slot}.
+data-storage-mode: "archive"
+ee-endpoint: "http://geth-alpha:8551"
+ee-jwt-secret-file: "/out/jwt/jwtsecret"
+rest-api-enabled: true
+rest-api-interface: "0.0.0.0"
+rest-api-host-allowlist: ["*"]
+# Light-client server + REST endpoints (/eth/v1/beacon/light_client/*).
+Xlight-client-server-enabled: true
+Xrest-api-light-client-enabled: true
+p2p-subscribe-all-custody-subnets-enabled: true
+p2p-discovery-enabled: false
+p2p-peer-lower-bound: 1
+ignore-weak-subjectivity-period-enabled: true
+validators-proposer-default-fee-recipient: "0x8943545177806ED17B9F23F0a21ee5948eCaa776"

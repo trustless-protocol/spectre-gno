@@ -1,0 +1,95 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "block_meta": {
+      "block_id": {
+        "hash": "f3aOmIDRfSYePsWWIiSmwZO92GrJIkmzCxV5JZTQCT8=",
+        "parts": {
+          "total": "1",
+          "hash": "8yT/HGzM2EOBs62OWvzffmnPCgeaioMA4Zlvar4p76E="
+        }
+      },
+      "header": {
+        "version": "v1.0.0-rc.0",
+        "chain_id": "spectre-t02",
+        "height": "17",
+        "time": "2026-12-11T19:26:17.450738476Z",
+        "num_txs": "0",
+        "total_txs": "7",
+        "app_version": "",
+        "last_block_id": {
+          "hash": "2lQt+9ho3rYGvAIVQnLaRG/xyR1JGSX2jrkJbvK+IIc=",
+          "parts": {
+            "total": "1",
+            "hash": "p4lJLPuPrNc6NDZPsyEALr1FEcah9X9erpkXl7XjiKA="
+          }
+        },
+        "last_commit_hash": "zH53C75OU8FmQADMmJw/n9YeJQ5YKjdyttOqg3guPfg=",
+        "data_hash": null,
+        "validators_hash": "kB18JHKDsOQRUTNssXeLCPM8+4Gn6AYCyVq/DghTL2E=",
+        "next_validators_hash": "kB18JHKDsOQRUTNssXeLCPM8+4Gn6AYCyVq/DghTL2E=",
+        "consensus_hash": "uJmaP/mPzdzmA1t3/6z5QWOFFzl4v14QsTCvjvJoZ7A=",
+        "app_hash": "t8z4eKfUVObsFY8RhKZNS5IGRmzWj5eYGeyrFfo46qY=",
+        "last_results_hash": null,
+        "proposer_address": "g19ak9lzuhqs2wkm2aayyja5kwdq9ldwl2t6t0hq"
+      }
+    },
+    "block": {
+      "header": {
+        "version": "v1.0.0-rc.0",
+        "chain_id": "spectre-t02",
+        "height": "17",
+        "time": "2026-12-11T19:26:17.450738476Z",
+        "num_txs": "0",
+        "total_txs": "7",
+        "app_version": "",
+        "last_block_id": {
+          "hash": "2lQt+9ho3rYGvAIVQnLaRG/xyR1JGSX2jrkJbvK+IIc=",
+          "parts": {
+            "total": "1",
+            "hash": "p4lJLPuPrNc6NDZPsyEALr1FEcah9X9erpkXl7XjiKA="
+          }
+        },
+        "last_commit_hash": "zH53C75OU8FmQADMmJw/n9YeJQ5YKjdyttOqg3guPfg=",
+        "data_hash": null,
+        "validators_hash": "kB18JHKDsOQRUTNssXeLCPM8+4Gn6AYCyVq/DghTL2E=",
+        "next_validators_hash": "kB18JHKDsOQRUTNssXeLCPM8+4Gn6AYCyVq/DghTL2E=",
+        "consensus_hash": "uJmaP/mPzdzmA1t3/6z5QWOFFzl4v14QsTCvjvJoZ7A=",
+        "app_hash": "t8z4eKfUVObsFY8RhKZNS5IGRmzWj5eYGeyrFfo46qY=",
+        "last_results_hash": null,
+        "proposer_address": "g19ak9lzuhqs2wkm2aayyja5kwdq9ldwl2t6t0hq"
+      },
+      "data": {
+        "txs": null
+      },
+      "last_commit": {
+        "block_id": {
+          "hash": "2lQt+9ho3rYGvAIVQnLaRG/xyR1JGSX2jrkJbvK+IIc=",
+          "parts": {
+            "total": "1",
+            "hash": "p4lJLPuPrNc6NDZPsyEALr1FEcah9X9erpkXl7XjiKA="
+          }
+        },
+        "precommits": [
+          {
+            "type": 2,
+            "height": "16",
+            "round": "0",
+            "block_id": {
+              "hash": "2lQt+9ho3rYGvAIVQnLaRG/xyR1JGSX2jrkJbvK+IIc=",
+              "parts": {
+                "total": "1",
+                "hash": "p4lJLPuPrNc6NDZPsyEALr1FEcah9X9erpkXl7XjiKA="
+              }
+            },
+            "timestamp": "2026-12-11T19:26:17.450738476Z",
+            "validator_address": "g19ak9lzuhqs2wkm2aayyja5kwdq9ldwl2t6t0hq",
+            "validator_index": "0",
+            "signature": "W3QVqMXY+elUgJ5qYQiDu3OFoc3KYLfdGcHXQKcX9CiB1sEkTtJ/BffaFUvuCOaqq+PPEbwYIJ8s3mmVHidlAQ=="
+          }
+        ]
+      }
+    }
+  }
+}

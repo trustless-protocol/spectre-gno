@@ -1,0 +1,32 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "response": {
+      "ResponseBase": {
+        "Error": null,
+        "Data": null,
+        "Events": null,
+        "Log": "",
+        "Info": ""
+      },
+      "Key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6bW9ja2xjLTABAAAAAAAAAAE=",
+      "Value": null,
+      "Proof": {
+        "ops": [
+          {
+            "type": "ics23:bptree",
+            "key": "L3B2L3ZtOmduby5sYW5kL3Ivc3BlY3RyZS9yb3V0ZXI6bW9ja2xjLTABAAAAAAAAAAE=",
+            "data": "EuwKCjIvcHYvdm06Z25vLmxhbmQvci9zcGVjdHJlL3JvdXRlcjptb2NrbGMtMAEAAAAAAAAAARKjBQocL3B2L25vZGU6dmFsc2V0OnB1YmtleV90eXBlcxIVWyIvdG0uUHViS2V5RWQyNTUxOSJdGgkIARgBIAEqAQAiJwgBEgEBGiAexTKzjmu2Z3N91zhqTxEMPrr7mvploPbn3t0jYjyCmSIlCAESIQErYWa5BbkACqZDGiNlE/scFX0Dy4jmT6AS+qfEp7vQ4yInCAESAQEaIPw90AqZJX+4u+5GFYBtF82hp/VUp8HpDeYHO4g0to5MIicIARIBARogkLKZu8lZOJyBh0C3lFA9FhZjULPwJ4IDVAx1At2RVaEiJwgBEgEBGiAnclrRWVxofGCLFL4J1hlTM68iFhigL8cUbDYK1Hj2xCInCAESAQEaIKCuP+INhXFITAjiA9xC6SWwkm7eWCxVQFQxn3eV6pwgIicIARIBARogTlcfrVjleTBtDNB88CgJJKPFchkh8jIL2NBFdWdjxfwiJQgBEiEB7VxBdisYB1831E8KoJ+mST6AfiW9SqGO+eZqT29++G4iJwgBEgEBGiBoRDq4Iw8x4equ4VZWCyD3VBYYcka5NLohSIVTJGhVziInCAESAQEaIBdjkZVR87ALovX+qwcxkBA7IUJDcX2bRJORYsRZ4GARIicIARIBARogt23XANnmURqa4IzTaKCQW5WAWBHP6QZJIhX0UAxsSR0iJwgBEgEBGiDbwbTJAP/kjVdbXaXGOAQBJfZdsP4+JElLduqYZFfZhiInCAESAQEaINvBtMkA/+SNV1tdpcY4BAEl9l2w/j4kSUt26phkV9mGIicIARIBARog28G0yQD/5I1XW12lxjgEASX2XbD+PiRJS3bqmGRX2YYiJwgBEgEBGiDbwbTJAP/kjVdbXaXGOAQBJfZdsP4+JElLduqYZFfZhhqPBQoVL3B2L3ZtOnA6Y2hhaW5fZG9tYWluEgoiZ25vLmxhbmQiGgkIARgBIAEqAQAiJQgBEiEBiW/tE+OCXJu4UiEOCxS/FfUqwl9TK65HpkFrvUOxsAIiJQgBEiEBK2FmuQW5AAqmQxojZRP7HBV9A8uI5k+gEvqnxKe70OMiJwgBEgEBGiD8PdAKmSV/uLvuRhWAbRfNoaf1VKfB6Q3mBzuINLaOTCInCAESAQEaIJCymbvJWTicgYdAt5RQPRYWY1Cz8CeCA1QMdQLdkVWhIicIARIBARogJ3Ja0VlcaHxgixS+CdYZUzOvIhYYoC/HFGw2CtR49sQiJwgBEgEBGiCgrj/iDYVxSEwI4gPcQuklsJJu3lgsVUBUMZ93leqcICInCAESAQEaIE5XH61Y5XkwbQzQfPAoCSSjxXIZIfIyC9jQRXVnY8X8IiUIARIhAe1cQXYrGAdfN9RPCqCfpkk+gH4lvUqhjvnmak9vfvhuIicIARIBARogaEQ6uCMPMeHqruFWVgsg91QWGHJGuTS6IUiFUyRoVc4iJwgBEgEBGiAXY5GVUfOwC6L1/qsHMZAQOyFCQ3F9m0STkWLEWeBgESInCAESAQEaILdt1wDZ5lEamuCM02igkFuVgFgRz+kGSSIV9FAMbEkdIicIARIBARog28G0yQD/5I1XW12lxjgEASX2XbD+PiRJS3bqmGRX2YYiJwgBEgEBGiDbwbTJAP/kjVdbXaXGOAQBJfZdsP4+JElLduqYZFfZhiInCAESAQEaINvBtMkA/+SNV1tdpcY4BAEl9l2w/j4kSUt26phkV9mGIicIARIBARog28G0yQD/5I1XW12lxjgEASX2XbD+PiRJS3bqmGRX2YY="
+          },
+          {
+            "type": "ics23:simple",
+            "key": "bWFpbg==",
+            "data": "CloKBG1haW4SIPMH2SMgSHp3c2tt+vyvp6Po2SoYguo1jWTucafkmEXlGgkIARgBIAEqAQAiJQgBEiEBzLWBoAKkk9tGLHK8l6rAhRkqj/tqRfpe488i7onrFXQ="
+          }
+        ]
+      },
+      "Height": "26"
+    }
+  }
+}

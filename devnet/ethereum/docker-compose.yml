@@ -1,0 +1,68 @@
+# Adapted from tmp-examples chains/ethereum (commit 97536bce) for the Spectre-on-gno devnet, run by
+# devnet/devnet.sh as compose project spectre-gno-eth (DEVNET=alpha). Changes from TMP: one Teku beacon
+# node instead of three (TMP's teku1/teku2 served only its multi-node checkpoint agreement), p2p off,
+# mem_limit on every service. Minimal preset with SYNC_COMMITTEE_SIZE=4 (network/$DEVNET/config.yaml),
+# genesis in ./out-$DEVNET (genesis.sh). Host ports: EL_PORT (geth RPC), CL0_PORT (beacon REST).
+name: tmp-devnet-${DEVNET:?DEVNET (alpha or bravo)}
+
+x-teku-image: &teku-image consensys/teku:26.9.1@sha256:0360d1bdc4de93ba7981322e025147fb0d083947e55e541397d0efb188319842
+x-geth-image: &geth-image ethereum/client-go:v1.17.7@sha256:6e9669cca5359cdb2c5571198d51e78fc18128b56bff50a1f8422d1c2946fd64
+
+x-teku-beacon: &teku-beacon
+  image: *teku-image
+  user: "0:0"
+  depends_on: [geth]
+  restart: unless-stopped
+  mem_limit: 1536m
+
+services:
+  geth:
+    image: *geth-image
+    restart: unless-stopped
+    mem_limit: 1536m
+    volumes: ["./out-${DEVNET}:/out:ro", "geth:/data"]
+    ports: ["${EL_PORT:?}:8545"]
+    networks: { default: { aliases: ["geth-${DEVNET}"] } }
+    # --miner.gasprice 1 (wei): on a chain of empty blocks geth's fee oracle suggests a
+    # 1-wei tip, which cast/forge use, while its miner's default floor is 1e6 wei; without
+    # it the devnet's first transactions are never included.
+    # Init in the same container: a separate init service would re-run on every
+    # `up` and fail on the datadir lock held by the running geth.
+    entrypoint: [sh, -c]
+    command:
+      - >-
+        set -e; [ -d /data/geth/chaindata ] || geth init --datadir /data --state.scheme=path /out/metadata/genesis.json;
+        exec geth --datadir /data --networkid ${NETWORK_ID:?} --syncmode full --gcmode archive
+        --http --http.addr 0.0.0.0 '--http.vhosts=*' --http.api eth,net,web3,debug
+        --authrpc.addr 0.0.0.0 '--authrpc.vhosts=*' --authrpc.jwtsecret /out/jwt/jwtsecret
+        --nodiscover --maxpeers 0 --miner.gasprice 1
+
+  # The only beacon node (light-client server, archive). p2p is off: with no peers to sync from, Teku
+  # treats itself as in sync and the validator client below produces every block.
+  teku0:
+    <<: *teku-beacon
+    volumes: ["./out-${DEVNET}:/out:ro", "./network:/network:ro", "teku0:/data"]
+    ports: ["${CL0_PORT:?}:5051"]
+    networks: { default: { aliases: ["teku0-${DEVNET}"] } }
+    command:
+      - --config-file=/network/${DEVNET}/teku-beacon.yaml
+      - --p2p-enabled=false
+
+  # All 64 validators (so all 4 sync-committee members) in one client on teku0.
+  validator:
+    image: *teku-image
+    user: "0:0"
+    depends_on: [teku0]
+    restart: unless-stopped
+    mem_limit: 1g
+    # Keys mounted read-write: Teku writes a .lock file next to each keystore.
+    volumes: ["./out-${DEVNET}:/out:ro", "./out-${DEVNET}/keys:/keys", "validator:/data"]
+    command:
+      - validator-client
+      - --network=/out/metadata/config.yaml
+      - --data-path=/data
+      - --beacon-node-api-endpoints=http://teku0-${DEVNET}:5051
+      - --validator-keys=/keys/teku-keys:/keys/teku-secrets
+      - --validators-proposer-default-fee-recipient=0x8943545177806ED17B9F23F0a21ee5948eCaa776
+
+volumes: { geth: {}, teku0: {}, validator: {} }

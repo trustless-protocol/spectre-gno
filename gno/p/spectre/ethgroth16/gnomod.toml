@@ -1,0 +1,2 @@
+module = "gno.land/p/spectre/ethgroth16"
+gno = "0.9"

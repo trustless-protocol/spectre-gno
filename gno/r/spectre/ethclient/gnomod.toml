@@ -1,0 +1,2 @@
+module = "gno.land/r/spectre/ethclient"
+gno = "0.9"

@@ -1,0 +1,2 @@
+module = "gno.land/r/spectre/testing/mockgrc20"
+gno = "0.9"

@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "block_height": "17",
+    "validators": [
+      {
+        "address": "g19ak9lzuhqs2wkm2aayyja5kwdq9ldwl2t6t0hq",
+        "pub_key": {
+          "@type": "/tm.PubKeyEd25519",
+          "value": "hl8B1Ldusy7hWLk8tS58ln9K4wo+HzOdvyNEPkj8O5Y="
+        },
+        "voting_power": "10",
+        "proposer_priority": "0"
+      }
+    ]
+  }
+}

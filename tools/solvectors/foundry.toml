@@ -1,0 +1,11 @@
+# Cross-checks the Go/ibc-go vectors in tools/vectors against Spectre's
+# Solidity ICS24Host (read from the sibling fast-ibc-gno worktree).
+[profile.default]
+src = "test"
+test = "test"
+out = "out"
+cache_path = "cache"
+solc = "0.8.37"
+evm_version = "osaka"
+allow_paths = ["../../../fast-ibc-gno"]
+remappings = ["contracts/=../../../fast-ibc-gno/contracts/"]
