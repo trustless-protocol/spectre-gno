@@ -53,6 +53,10 @@ func TestBridgeAcceptance(t *testing.T) {
 		run(t, "../devnet/testnet.sh", "status")
 		logs = "~/.spectre-gno-" + network() + "-run/logs"
 		gnoAmount, gnoRefused, ethAmount, ethRefused = 1_000_000, 500_000, 1e18, 5e17 // 1 GNOT, 1 SPT and halves
+		// gno.land mainnet: real GNOT, so 0.1 GNOT and half.
+		if network() == "mainnet" {
+			gnoAmount, gnoRefused = 100_000, 50_000
+		}
 		settle, poll = 40*time.Minute, 20*time.Second
 	} else {
 		scripts := []string{"../devnet/gno-to-eth.sh", "../devnet/eth-to-gno.sh"}

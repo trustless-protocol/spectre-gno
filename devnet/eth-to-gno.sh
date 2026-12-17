@@ -50,6 +50,11 @@ ETHCLIENT_REALM=${ETHCLIENT_REALM:-$(rec .gno.realms.ethclient)}
 GROTH16_CACHE_DIR=${GROTH16_CACHE_DIR:-$(rec_path .setup_cache.eth_groth16)}
 TMP_CIRCUITS_ETHEREUM=${TMP_CIRCUITS_ETHEREUM:-$(rec_path .setup_cache.tmp_circuits_ethereum)}
 MAX_LAG=${MAX_LAG:-12}
+# The SpectreClient of gno client spectre-<n> is <prefix>-<n> on Ethereum: the profile's
+# ethereum.client_prefix, default gnoland. Mainnet shares the testnet's Sepolia router, whose
+# gnoland-0 is Onyx's, so its own pair is spectre-0 <-> gnoland1-0.
+ETH_CLIENT_PREFIX=$(rec .ethereum.client_prefix)
+ETH_CLIENT_PREFIX=${ETH_CLIENT_PREFIX:-gnoland}
 # Committee 512 (Sepolia): a relayer-ethgno holding both circuits' keys peaks at ~10.3 GB (testnet
 # ticket 06), so it gets that heap limit and waits for 11 GB (counting what it holds) before a proof
 # and before each (re)start; committee 4 keeps the devnet's 3 GiB and 5 GB.
@@ -163,7 +168,7 @@ create_gno_client() {
   id=$(gnokey_tx deployer call -pkgpath "$ROUTER_REALM" -func CreateClient -args spectre -args "$cs" -args "$cons" |
     sed -n 's/^("\(.*\)" string)$/\1/p')
   [ -n "$id" ] || die "gno: CreateClient returned no client id"
-  ec=gnoland-${id#spectre-}
+  ec=$ETH_CLIENT_PREFIX-${id#spectre-}
   # Merkle prefix [""] (protobuf repeated bytes: 0x0a00): Spectre's ICS26Router commitments.
   gnokey_tx deployer call -pkgpath "$ROUTER_REALM" -func RegisterCounterparty -args "$id" -args CgA= -args "$ec" >/dev/null
   log "gno: created Ethereum client $id at slot $(jq -r .checkpoint_slot <<<"$g"), counterparty $ec"
@@ -172,10 +177,10 @@ create_gno_client() {
   new_pair_state "$PATH_DIR/.spectre-state/eth-to-gno-$ec-$id"
 }
 
-# eth_side GNO_CLIENT: its counterparty SpectreClient on Ethereum, gnoland-<n> for spectre-<n>.
+# eth_side GNO_CLIENT: its counterparty SpectreClient on Ethereum, <prefix>-<n> for spectre-<n>.
 eth_side() {
-  GNO_CLIENT_ID=$1 ETH_CLIENT_ID=gnoland-${1#spectre-} "$REPO/devnet/gno-to-eth.sh" setup >&2 ||
-    die "gno-to-eth.sh setup for $1 / gnoland-${1#spectre-} failed"
+  GNO_CLIENT_ID=$1 ETH_CLIENT_ID=$ETH_CLIENT_PREFIX-${1#spectre-} "$REPO/devnet/gno-to-eth.sh" setup >&2 ||
+    die "gno-to-eth.sh setup for $1 / $ETH_CLIENT_PREFIX-${1#spectre-} failed"
 }
 
 # Router allow-list (ibc-go v10 client config): only the devnet relayer may update the client and

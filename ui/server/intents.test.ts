@@ -95,6 +95,11 @@ describe('profileTokens', () => {
     });
   });
 
+  it('reads a faucet token under a registered-name namespace (nym-…, with a hyphen)', () => {
+    const path = 'gno.land/r/nym-trustless001/spectre/faucetgrc20';
+    expect(profileTokens(p({ faucet_token: { ...full.gno.faucet_token, path, key: `${path}.SGT` } }, {})).gno?.path).toBe(path);
+  });
+
   it('refuses a malformed entry, naming it', () => {
     const g = full.gno.faucet_token, e = full.ethereum.faucet_token;
     for (const [bad, m] of [

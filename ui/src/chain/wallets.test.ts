@@ -263,7 +263,7 @@ describe('AdenaWallet', () => {
   it('refuses to sign when Adena stays on another network', async () => {
     const f = fakeAdena({ network: 'gnoland1', switchIgnored: true });
     const onConfirm = vi.fn();
-    await expect(new AdenaWallet(f.adena, cfg).signAndSend(gnoIntent, onConfirm)).rejects.toThrow('Adena is on gnoland1, not Onyx (onyx-1): refusing to sign');
+    await expect(new AdenaWallet(f.adena, cfg).signAndSend(gnoIntent, onConfirm)).rejects.toThrow('Adena is on gnoland1, not Onyx testnet (onyx-1): refusing to sign');
     expect(f.named('DoContract')).toEqual([]);
     expect(onConfirm).not.toHaveBeenCalled();
   });
@@ -298,7 +298,16 @@ describe('AdenaWallet', () => {
 
   it('without the extension: a clear error; off Onyx: refused at construction', async () => {
     await expect(new AdenaWallet(undefined, cfg).address()).rejects.toThrow('Adena not found');
-    expect(() => new AdenaWallet(fakeAdena().adena, { ...cfg, gno: { ...cfg.gno, chainId: 'gnoland1' } })).toThrow('Onyx (onyx-1) only');
+    expect(() => new AdenaWallet(fakeAdena().adena, { ...cfg, gno: { ...cfg.gno, chainId: 'gnoland1' } })).toThrow('Onyx testnet (onyx-1) or gno.land mainnet (gnoland-1) only');
+  });
+
+  it('on gno.land mainnet: switches to gnoland-1, adding it as "gno.land mainnet" when Adena lacks it', async () => {
+    const f = fakeAdena({ network: 'onyx-1', knows: ['onyx-1'] });
+    const main = { ...cfg, network: 'mainnet', gno: { ...cfg.gno, chainId: 'gnoland-1', rpc: 'https://rpc.gno.land:443' } };
+    await new AdenaWallet(f.adena, main).signAndSend(gnoIntent);
+    expect(f.named('AddNetwork')).toEqual([{ chainId: 'gnoland-1', chainName: 'gno.land mainnet', rpcUrl: 'https://rpc.gno.land:443' }]);
+    expect(f.named('SwitchNetwork')).toEqual(['gnoland-1', 'gnoland-1']);
+    expect(f.named('DoContract')).toHaveLength(1);
   });
 
   it('finds window.adena injected after the app started', async () => {
@@ -336,7 +345,7 @@ describe('wallet choice from config', () => {
 
   it('the extension wallets refuse the devnet chains', () => {
     expect(() => createWallets(devnet, { VITE_ETH_WALLET: 'metamask' }, injected)).toThrow('Sepolia (11155111) only');
-    expect(() => createWallets(devnet, { VITE_GNO_WALLET: 'adena' }, injected)).toThrow('Onyx (onyx-1) only');
+    expect(() => createWallets(devnet, { VITE_GNO_WALLET: 'adena' }, injected)).toThrow('Onyx testnet (onyx-1) or gno.land mainnet (gnoland-1) only');
   });
 });
 
@@ -416,6 +425,13 @@ describe('AdenaWallet faucet claim and GRC20 send', () => {
       },
     ]);
     expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it('a GRC20 under a registered-name namespace (nym-…, with a hyphen) approves its own realm', async () => {
+    const f = fakeAdena();
+    const realm = 'gno.land/r/nym-trustless001/spectre/faucetgrc20';
+    await new AdenaWallet(f.adena, grc20Cfg).signAndSend({ ...gnoIntent, denom: `${realm}.SGT` });
+    expect((f.named('DoContract') as { messages: unknown[] }[])[0].messages[0]).toEqual(msg(realm, 'Approve', [TRANSFER_ADDR, '1000']));
   });
 
   it('a GRC20 send is refused before any prompt without the transfer realm address, or for a denom that is no registry key', async () => {

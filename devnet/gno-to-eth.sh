@@ -25,8 +25,8 @@
 #                  gnoland-0; 8-64 chars, not client-/channel-)
 #   PROVE_LOCK     flock file the relayer holds around each proof it asks proverd for
 #                  (machine-wide Groth16 serialization, shared with eth-to-gno.sh's prover)
-#   PROVER_PORT    proverd listen port (default 37072, other networks 37073; Windows reserves 50060-50159
-#                  under WSL mirrored networking)
+#   PROVER_PORT    proverd listen port (default: devnet 37072, testnet 37073, mainnet 37074; another
+#                  network must set it; Windows reserves 50060-50159 under WSL mirrored networking)
 #   GNO_TRUST_HEIGHT  gno height the SpectreClient is created from (default latest - 1); with a
 #                  gno.indexer in the profile, its header is first checked against the indexer's
 #   PROVER_BIN_DIR keys proverd serves, every n{N}/ bucket in it (default the profile's
@@ -41,12 +41,15 @@ PATH_DIR=$DIR/gno-to-eth
 CONFIG=$PATH_DIR/relayer.json
 ETH_CLIENT_ID=${ETH_CLIENT_ID:-$(rec .ethereum.clients.gno)}
 ETH_CLIENT_ID=${ETH_CLIENT_ID:-gnoland-0}
-PROVER_PORT=${PROVER_PORT:-$([ "$SPECTRE_NETWORK" = devnet ] && echo 37072 || echo 37073)}
+declare -A PROVER_PORTS=([devnet]=37072 [testnet]=37073 [mainnet]=37074) # one proverd per network on a machine
+PROVER_PORT=${PROVER_PORT:-${PROVER_PORTS[$SPECTRE_NETWORK]:-}}
+[ -n "$PROVER_PORT" ] || die "no proverd port for network $SPECTRE_NETWORK: set PROVER_PORT"
 PROVER_BIN_DIR=${PROVER_BIN_DIR:-$(rec_path .setup_cache.prover_bin)}
 # "" (devnet): gno.land/{p,r}/spectre/...; null in the profile (not yet chosen) is refused.
 GNO_NAMESPACE=${GNO_NAMESPACE-$(rec '.gno.namespace | if . == null then "(unset)" else . end')}
-[[ $GNO_NAMESPACE =~ ^([a-z][a-z0-9_]*(/[a-z][a-z0-9_]*)*)?$ ]] ||
-  die "gno namespace must be empty or a gno namespace (g1... or a name, optionally with sub-paths: g1.../v2), got '$GNO_NAMESPACE' (gno.namespace in $PROFILE, or GNO_NAMESPACE)"
+# A namespace is a g1 address or a name registered to the deployer in r/sys/users (e.g. nym-trustless001).
+[[ $GNO_NAMESPACE =~ ^([a-z][a-z0-9_-]*(/[a-z][a-z0-9_-]*)*)?$ ]] ||
+  die "gno namespace must be empty or a gno namespace (g1... or a registered name, optionally with sub-paths: g1.../v2), got '$GNO_NAMESPACE' (gno.namespace in $PROFILE, or GNO_NAMESPACE)"
 GNO_CHAIN=$(rec .gno.chain_id)
 GNO_RPC=$(rec .gno.rpc)
 GNO_REMOTE=${GNO_RPC/#http:/tcp:} # gnokey: tcp://host:port or https://host:443

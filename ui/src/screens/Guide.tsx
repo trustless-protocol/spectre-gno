@@ -19,7 +19,7 @@ export function Guide({ backend, cfg }: { backend: Backend; cfg: AppConfig }) {
   const erc20 = cfg.eth.erc20.symbol;
   const wait = expectedWait(cfg);
   const steps = [
-    { id: 'faucet', title: 'Get test tokens', hint: cfg.testnet ? `Get GNOT and Sepolia ETH from the faucets linked above, and some ${erc20} on Sepolia.` : `Press both faucets above: GNOT on gno, ${erc20} on Ethereum.`, done: has('gno', 'ugnot') && has('eth', 'erc20') },
+    { id: 'faucet', title: 'Get test tokens', hint: cfg.testnet ? `Get ${cfg.testnet.faucetUrl.gno ? 'GNOT and Sepolia ETH from the faucets linked above' : 'a little GNOT (real value on gno.land mainnet, no faucet) and Sepolia ETH from the faucet linked above'}, and some ${erc20} on Sepolia.` : `Press both faucets above: GNOT on gno, ${erc20} on Ethereum.`, done: has('gno', 'ugnot') && has('eth', 'erc20') },
     { id: 'gno-to-eth', title: 'Send GNOT to Ethereum', hint: 'In Send, keep "gno → Ethereum", enter an amount (e.g. 1) and press Send.', done: gnoOut.length > 0 },
     { id: 'watch', title: 'Watch it settle', hint: cfg.testnet ? `Below, in Transfers: ${wait.gno}; each step links to its explorer.` : 'Below, in Transfers: received on Ethereum in about 15 s, acknowledged on gno about 2½–3 min later; each step names its transaction.', done: gnoOut.some((x) => x.settled) },
     { id: 'eth-to-gno', title: `Send ${erc20} to gno`, hint: `Pick "Ethereum → gno", token ${erc20}, an amount, Send. It arrives after Ethereum finality (about ${cfg.testnet ? '15 min' : '2½–3 min'}).`, done: h.some((x) => x.packet.source === 'eth' && !isReturn(x)) },
@@ -75,9 +75,9 @@ export function About({ cfg }: { cfg: AppConfig }) {
       </p>
       {cfg.testnet ? (
         <p className="muted">
-          Public testnets (Onyx, Sepolia): the Groth16 keys come from single-party setups run by the operators (no ceremony), for
-          Sepolia's sync committee of 512 and for 4, 8 and 16 Onyx signatures; the chains are read through public RPCs; you
-          sign with your own MetaMask and Adena. See docs/security.md.
+          Public networks ({cfg.gno.chainId}, Sepolia): the Groth16 keys come from single-party setups run by the operators (no
+          ceremony), for Sepolia's sync committee of 512 and for 4, 8 and 16 gno signatures; the chains are read through public
+          RPCs; you sign with your own MetaMask and Adena. See docs/security.md.
         </p>
       ) : (
         <p className="muted">

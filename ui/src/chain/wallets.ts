@@ -156,8 +156,8 @@ export interface Adena {
   >;
 }
 
-/** The only gno chain AdenaWallet signs on: the Onyx testnet. */
-export const ONYX = 'onyx-1';
+/** The public gno chains AdenaWallet signs on (chain id -> the name Adena adds it under). */
+export const GNO_CHAINS: Record<string, string> = { 'onyx-1': 'Onyx testnet', 'gnoland-1': 'gno.land mainnet' };
 
 /** A tx hash as gnokey and the tm2 `tx` RPC take it (base64); Adena's tm2-js-client gives hex. */
 export function gnoTxHash(h: string): string {
@@ -167,7 +167,7 @@ export function gnoTxHash(h: string): string {
 }
 
 /**
- * Adena on Onyx: connects (AddEstablish), reads the account (GetAccount), switches or adds Onyx
+ * Adena on the app's public gno chain (GNO_CHAINS): connects (AddEstablish), reads the account (GetAccount), switches or adds it
  * (SwitchNetwork, AddNetwork) and signs one MsgCall of the transfer realm's `Transfer` (DoContract
  * with `commit: true`, so it answers once the tx is in a block), sending the ugnot along for ugnot.
  * A GRC20 (denom = its registry key `<realm path>.<SYMBOL>`) goes as two MsgCalls in that one
@@ -182,8 +182,13 @@ export class AdenaWallet implements SwitchingWallet {
     private adena: Adena | undefined,
     private cfg: AppConfig,
   ) {
-    if (cfg.gno.chainId !== ONYX) throw new Error(`AdenaWallet signs on Onyx (${ONYX}) only, the app is on ${cfg.gno.chainId}`);
+    if (!Object.hasOwn(GNO_CHAINS, cfg.gno.chainId))
+      throw new Error(`AdenaWallet signs on ${Object.entries(GNO_CHAINS).map(([id, n]) => `${n} (${id})`).join(' or ')} only, the app is on ${cfg.gno.chainId}`);
+    this.chain = cfg.gno.chainId;
   }
+
+  /** The app's gno chain id, one of GNO_CHAINS. */
+  private chain: string;
 
   private wallet(): Adena {
     // Adena injects window.adena from a script it loads after the page starts, so look again on use.
@@ -215,20 +220,20 @@ export class AdenaWallet implements SwitchingWallet {
 
   async switchChain() {
     const a = this.wallet();
-    let r = await a.SwitchNetwork(ONYX);
+    let r = await a.SwitchNetwork(this.chain);
     if (r?.type === 'UNADDED_NETWORK') {
-      AdenaWallet.ok(await a.AddNetwork({ chainId: ONYX, chainName: 'Onyx testnet', rpcUrl: this.cfg.gno.rpc }), 'add network', ['NETWORK_ALREADY_EXISTS']);
-      r = await a.SwitchNetwork(ONYX);
+      AdenaWallet.ok(await a.AddNetwork({ chainId: this.chain, chainName: GNO_CHAINS[this.chain], rpcUrl: this.cfg.gno.rpc }), 'add network', ['NETWORK_ALREADY_EXISTS']);
+      r = await a.SwitchNetwork(this.chain);
     }
     AdenaWallet.ok(r, 'switch network', ['REDUNDANT_CHANGE_REQUEST']);
   }
 
   async signAndSend(intent: Intent, onConfirm?: (c: TxConfirmation) => void): Promise<string> {
     let acct = await this.account();
-    if (acct.chainId !== ONYX) {
+    if (acct.chainId !== this.chain) {
       await this.switchChain();
       acct = await this.account();
-      if (acct.chainId !== ONYX) throw new Error(`Adena is on ${acct.chainId}, not Onyx (${ONYX}): refusing to sign`);
+      if (acct.chainId !== this.chain) throw new Error(`Adena is on ${acct.chainId}, not ${GNO_CHAINS[this.chain]} (${this.chain}): refusing to sign`);
     }
     const call = (pkg_path: string, func: string, args: unknown[], send = '') => ({ type: '/vm.m_call', value: { caller: acct.address, send, pkg_path, func, args: args.map(String) } });
     let messages;
@@ -239,7 +244,7 @@ export class AdenaWallet implements SwitchingWallet {
       if (denom === 'ugnot' || denom.startsWith('ibc/')) messages = [transfer];
       else {
         // A GRC20: the transfer realm pulls it with TransferFrom, so approve it first on its realm.
-        const realm = /^(gno\.land\/r\/[a-z0-9_/]+)\.[A-Za-z0-9]+$/.exec(denom)?.[1];
+        const realm = /^(gno\.land\/r\/[a-z0-9_/-]+)\.[A-Za-z0-9]+$/.exec(denom)?.[1];
         if (!realm) throw new Error(`denom ${denom} is not ugnot, ibc/<HASH> or a GRC20 registry key <realm path>.<SYMBOL>`);
         const spender = this.cfg.gno.transferAddress;
         if (!spender) throw new Error('the app has no transfer realm address (profile gno.realms.transfer_address): cannot approve a GRC20');

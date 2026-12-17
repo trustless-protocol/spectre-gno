@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "network": "mainnet",
+  "gno": {
+    "chain_id": "gnoland-1",
+    "rpc": "https://rpc.gno.land:443",
+    "indexer": "https://indexer.gno.land/graphql/query",
+    "explorer": "https://gno.land",
+    "namespace": "nym-trustless001",
+    "packages": [
+      "p/spectre/ibc",
+      "r/spectre/router",
+      "r/spectre/transfer",
+      "p/spectre/ethgroth16/v2",
+      "p/spectre/ethclient",
+      "r/spectre/ethclient/v2",
+      "r/spectre/faucetgrc20"
+    ],
+    "relayer": {
+      "gas_limit": 600000000,
+      "gas_fee": "1200000ugnot",
+      "update_interval_seconds": 1800
+    },
+    "funding": {
+      "deployer": 60,
+      "relayer": 30,
+      "user": 10
+    },
+    "gnokey_home": "~/.spectre-gno-mainnet/gnokey",
+    "gnokey_password_file": "~/.spectre-gno-mainnet/gno.password",
+    "keys": [
+      {
+        "name": "deployer",
+        "address": "g1pxngcu6dx4dpe7uql4kzel6ve5lpcqeza0zrz2"
+      },
+      {
+        "name": "relayer",
+        "address": "g1c4vl4f7yef6nc29yp6g9ggfsg6ky3qld5hv0mx"
+      },
+      {
+        "name": "user",
+        "address": "g145vyynf6sccpp0sn8z542vggthagx5g64adcwh",
+        "test_user": true
+      }
+    ],
+    "deployed": [
+      "gno.land/p/nym-trustless001/spectre/ibc",
+      "gno.land/r/nym-trustless001/spectre/router",
+      "gno.land/r/nym-trustless001/spectre/transfer",
+      "gno.land/p/nym-trustless001/spectre/ethgroth16/v2",
+      "gno.land/p/nym-trustless001/spectre/ethclient",
+      "gno.land/r/nym-trustless001/spectre/ethclient/v2",
+      "gno.land/r/nym-trustless001/spectre/faucetgrc20"
+    ],
+    "realms": {
+      "router": "gno.land/r/nym-trustless001/spectre/router",
+      "transfer": "gno.land/r/nym-trustless001/spectre/transfer",
+      "transfer_address": "g195h2cf2jdlsfya2ghey8pa0lfhhtv60whfrlqz",
+      "ethclient": "gno.land/r/nym-trustless001/spectre/ethclient/v2"
+    },
+    "faucet_token": {
+      "path": "gno.land/r/nym-trustless001/spectre/faucetgrc20",
+      "key": "gno.land/r/nym-trustless001/spectre/faucetgrc20.SGT",
+      "symbol": "SGT",
+      "decimals": 6
+    },
+    "clients": {
+      "ethereum": "spectre-0"
+    }
+  },
+  "ethereum": {
+    "chain_id": 11155111,
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "ws_rpc": "wss://ethereum-sepolia-rpc.publicnode.com",
+    "beacon_rpc": "https://lodestar-sepolia.chainsafe.io",
+    "beacon_rpc_check": "https://ethereum-sepolia-beacon-api.publicnode.com",
+    "sync_committee_size": 512,
+    "explorer": "https://sepolia.etherscan.io",
+    "faucet": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
+    "first_block": 12349008,
+    "contracts": {
+      "accessManager": "0xe23b932fe6b7531cf0069a7f4e2ae8c1d664b4bc",
+      "clientMigrationExecutor": "0xdeb9137c5a056c96da87564179a4895837cd766a",
+      "clientMigrationProposer": "0xa07413c339691ec389e922451b708de7ecdd7679",
+      "erc20": "0x02e3bb7b39f5689ee09985a102903d77f7a810bd",
+      "faucetErc20": "0x02e3bb7b39f5689ee09985a102903d77f7a810bd",
+      "groth16VerifierN16": "0xb51770fdf41d1924eb665848ce181e1859dd57a3",
+      "groth16VerifierN4": "0x8029e7e7b82850760d5b23accd15ea02539461fb",
+      "groth16VerifierN8": "0xed7bc065529a96dd0f804f8179fb004e68cdf40b",
+      "ics20Transfer": "0x5abf52f20111e760ca917c92fb175439645a11b4",
+      "ics26Router": "0xbf0e95054179d6b6bfc8b7faaedb870109d79cc5",
+      "signatureVerifier": "0xb9a6b26fda7468f22e5411eb0ca3f6cb3c62a640",
+      "tm2Membership": "0xe4f3955f1402d26579857dfe55e56e7fe8775bc0",
+      "tm2Misbehaviour": "0xe20463d20beb9e8606b03af45852aedcb90928f3",
+      "tm2UpdateClient": "0x9239b262e69431930e1f22c9a158296385bfe306",
+      "spectreClientGno": "0x2A375E50CBDFe6E05A9448895fB25F0c316E8E1F"
+    },
+    "spectre_commit": "3c62bcd80d295b190bb601317243b754cf40267f",
+    "keys": [
+      {
+        "name": "deployer",
+        "address": "0x05b41fbBB2D435037Ca139053E97594D2A919B38",
+        "keystore": "~/.spectre-gno-testnet/eth/sepolia-deployer.json",
+        "password_file": "~/.spectre-gno-testnet/eth.password"
+      },
+      {
+        "name": "relayer",
+        "address": "0xD77AE4e48512eCb69F681256414AeAd503e2DC69",
+        "keystore": "~/.spectre-gno-mainnet/eth/sepolia-relayer.json",
+        "password_file": "~/.spectre-gno-mainnet/eth.password"
+      },
+      {
+        "name": "user",
+        "address": "0xCf3b69Ffc8a93cFD6780D93420EFbD052a72a504",
+        "keystore": "~/.spectre-gno-testnet/eth/sepolia-user.json",
+        "password_file": "~/.spectre-gno-testnet/eth.password",
+        "test_user": true
+      }
+    ],
+    "client_prefix": "gnoland1",
+    "clients": {
+      "gno": "gnoland1-0"
+    },
+    "relayer": {
+      "gas_limit": 16000000,
+      "update_interval_seconds": 1800,
+      "clock_drift": 120
+    },
+    "faucet_token": {
+      "address": "0x02e3bb7b39f5689ee09985a102903d77f7a810bd",
+      "symbol": "SPT",
+      "decimals": 18
+    },
+    "funding": {
+      "deployer": 0.3,
+      "relayer": 0.1,
+      "user": 0.05
+    }
+  },
+  "setup_cache": {
+    "eth_groth16": "../.spectre-gno-cache/eth-groth16-512",
+    "tmp_circuits_ethereum": "../.spectre-gno-cache/tmp-circuits-512/ethereum",
+    "prover_bin": "../.spectre-gno-cache/spectre-n8/bin"
+  }
+}

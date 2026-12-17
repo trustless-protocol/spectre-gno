@@ -163,6 +163,33 @@ MetaMask and Adena were tested against recorded behaviour of their APIs; the aut
 (`ALLOW_TESTNET_LOCAL_SIGNER=1`, [`ui/README.md`](ui/README.md)). Operating the relayers:
 [`devnet/README.md` § Testnet operations](devnet/README.md#testnet-operations-onyx--sepolia).
 
+## gno.land mainnet ⇄ Sepolia
+
+**Unaudited, and real GNOT is at stake: send small amounts only.** A second public pair bridges
+gno.land mainnet (`gnoland-1`) to Sepolia: GNOT you send is escrowed on gno.land against an ERC20
+voucher on Sepolia, a testnet (risks: [`docs/security.md` § gno.land mainnet ⇄ Sepolia](docs/security.md#gnoland-mainnet--sepolia)).
+It shares the testnet's Sepolia contracts and has its own client pair, keys and relayers
+([`networks/mainnet.json`](networks/mainnet.json)).
+
+```sh
+cd ui && npm ci
+SPECTRE_NETWORK=mainnet npm run signer   # config and RPC passthrough from networks/mainnet.json; signs nothing
+npm run dev                              # http://127.0.0.1:37173: Adena on gnoland-1, MetaMask on Sepolia
+```
+
+| What | gnoland-1 | Sepolia |
+|---|---|---|
+| Namespace / router | `nym-trustless001` (a name registered to the deployer): `gno.land/{p,r}/nym-trustless001/spectre/…`, router `…/spectre/router` | ICS26Router `0xbf0e95054179d6b6bfc8b7faaedb870109d79cc5` (shared with the testnet) |
+| Transfer | realm `gno.land/r/nym-trustless001/spectre/transfer`, address `g195h2cf2jdlsfya2ghey8pa0lfhhtv60whfrlqz` | ICS20Transfer `0x5abf52f20111e760ca917c92fb175439645a11b4` |
+| Client used to send | `spectre-0` (tracks Sepolia) | `gnoland1-0` (tracks gnoland-1), SpectreClient `0x2A375E50CBDFe6E05A9448895fB25F0c316E8E1F` |
+| Test token with a faucet | SGT, `gno.land/r/nym-trustless001/spectre/faucetgrc20`, key `….faucetgrc20.SGT` (no value) | SPT `0x02e3bb7b39f5689ee09985a102903d77f7a810bd` (no value) |
+| Explorer | `https://gno.land` (`/$search&q=tx:<hash>`, the realms at `https://gno.land/r/nym-trustless001/spectre/transfer`) | `https://sepolia.etherscan.io` |
+
+- No GNOT faucet on gnoland-1: the app shows none. SGT and SPT are the testnet's free test tokens.
+- The app shows a warning banner on this network. Waits and limits are the testnet's (§ Use the public
+  bridge): ~1 min to Sepolia, ~15 min back; gno amounts are int64.
+- Operating it: [`devnet/README.md` § gno.land mainnet ⇄ Sepolia](devnet/README.md#gnoland-mainnet--sepolia-spectre_networkmainnet).
+
 ## Architecture
 
 ```mermaid

@@ -31,6 +31,11 @@ describe('signer key gating', () => {
     expect(() => signingKeys(profile('testnet', 'onyx-1', 11155111), ON)).toThrow('found 0');
   });
 
+  it('mainnet (gnoland-1 / Sepolia) with the flag: the test users', () => {
+    expect(signingKeys(profile('mainnet', 'gnoland-1', 11155111, { gno: ['user'], eth: ['user'] }), ON)).toEqual({ gno: 'user', eth: 'user' });
+    expect(signingKeys(profile('mainnet', 'gnoland-1', 11155111, { gno: ['user'], eth: ['user'] }), {})).toBeNull();
+  });
+
   it('refuses any other network or chain id, flag or not', () => {
     for (const [p, env] of [
       [profile('mainnet', 'gnoland1', 1), ON],

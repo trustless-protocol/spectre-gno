@@ -7,6 +7,7 @@ import { keccak256 } from 'viem';
 export const CHAINS: Record<string, { gno: string; eth: number }> = {
   devnet: { gno: 'spectre-gno-devnet', eth: 3151908 },
   testnet: { gno: 'onyx-1', eth: 11155111 },
+  mainnet: { gno: 'gnoland-1', eth: 11155111 },
 };
 
 interface Key { name: string; test_user?: boolean }

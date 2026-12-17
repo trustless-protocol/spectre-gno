@@ -128,7 +128,7 @@ test('guided journey: faucets, both directions, a voucher back; history from cha
 });
 
 test('testnet journey: both token faucets, SGT Onyx → Sepolia and SPT Sepolia → Onyx at once, the SGT voucher back; history from chain with explorer links', async ({ page, browser }) => {
-  test.skip(devnet, 'testnet only: SPECTRE_NETWORK=testnet with the local signer flags (ui/README.md)');
+  test.skip(record.network !== 'testnet', 'testnet only (Onyx faucets and explorer): SPECTRE_NETWORK=testnet with the local signer flags (ui/README.md)');
   // ~20 min to the last ack (one Sepolia finality, all three in parallel), then up to ~15 min more until
   // the last Sepolia steps (the acks of the Sepolia sends) are finalized, which the history waits for.
   test.setTimeout(60 * 60_000);

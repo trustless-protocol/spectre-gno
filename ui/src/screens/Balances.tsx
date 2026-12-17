@@ -17,14 +17,15 @@ export function Balances({ backend, cfg }: { backend: Backend; cfg: AppConfig })
   return (
     <section className="cards">
       {(['gno', 'eth'] as const).map((c) => (
-        <ChainCard key={c} chain={c} backend={backend} faucetUrl={cfg.testnet?.faucetUrl[c]} faucetToken={cfg[c].faucetToken?.symbol} address={accounts.data?.[c]} balances={balances.data?.[c]} />
+        <ChainCard key={c} chain={c} backend={backend} faucetUrl={cfg.testnet ? cfg.testnet.faucetUrl[c] : undefined} faucetToken={cfg[c].faucetToken?.symbol} address={accounts.data?.[c]} balances={balances.data?.[c]} />
       ))}
       {error && <p className="error wide">Cannot read balances: {error.message}</p>}
     </section>
   );
 }
 
-function ChainCard({ chain, backend, faucetUrl, faucetToken, address, balances }: { chain: ChainKey; backend: Backend; faucetUrl?: string; faucetToken?: string; address?: string; balances?: TokenBalance[] }) {
+// faucetUrl: a public faucet's page; null: none (gno.land mainnet); undefined: the devnet signer's faucet.
+function ChainCard({ chain, backend, faucetUrl, faucetToken, address, balances }: { chain: ChainKey; backend: Backend; faucetUrl?: string | null; faucetToken?: string; address?: string; balances?: TokenBalance[] }) {
   const qc = useQueryClient();
   const faucet = useMutation({
     mutationFn: () => backend.faucet(chain),
@@ -50,11 +51,11 @@ function ChainCard({ chain, backend, faucetUrl, faucetToken, address, balances }
         <a className="button" data-testid={`faucet-${chain}`} href={faucetUrl} target="_blank" rel="noreferrer">
           {chain === 'gno' ? 'Faucet: GNOT (Gno Faucet Hub)' : 'Faucet: Sepolia ETH'}
         </a>
-      ) : (
+      ) : faucetUrl === undefined ? (
         <button data-testid={`faucet-${chain}`} disabled={faucet.isPending || !address} onClick={() => faucet.mutate()}>
           {faucet.isPending ? 'Funding…' : chain === 'gno' ? 'Faucet: GNOT' : 'Faucet: test ERC20'}
         </button>
-      )}
+      ) : null}
       {faucet.isSuccess && <p className="ok" data-testid={`faucet-${chain}-done`}>Funded in block {faucet.data.height}</p>}
       {faucet.isError && <p className="error">Faucet failed: {faucet.error.message}</p>}
       {faucetToken && <TokenFaucet chain={chain} backend={backend} symbol={faucetToken} ready={!!address} />}

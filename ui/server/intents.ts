@@ -108,7 +108,7 @@ export function profileTokens(p: { gno: Record<string, any>; ethereum: Record<st
   }
   if (g != null) {
     // The path goes into qeval expressions (`<path>.BalanceOf(…)`): a realm path and nothing else.
-    if (typeof g.path !== 'string' || !/^gno\.land\/r(\/[a-z0-9_]+)+$/.test(g.path)) throw bad('gno.faucet_token.path');
+    if (typeof g.path !== 'string' || !/^gno\.land\/r(\/[a-z0-9_-]+)+$/.test(g.path)) throw bad('gno.faucet_token.path');
     const m = meta(g, 'gno.faucet_token');
     // grc20reg keys a token by fqname.Construct(realm path, symbol) (spec F2).
     if (g.key !== `${g.path}.${m.symbol}`) throw bad('gno.faucet_token.key (must be <path>.<symbol>)');

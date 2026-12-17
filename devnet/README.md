@@ -95,6 +95,7 @@ config) and the Playwright helpers. It replaces the deployment record (`deployme
 |---|---|---|
 | `devnet` | `$SPECTRE_DEVNET_DIR/profile.json` (default `~/.spectre-gno-devnet`) | `devnet.sh up`, then the path scripts' `setup`; deleted by `down` |
 | `testnet` (Onyx ⇄ Sepolia) | `networks/testnet.json` in this repository (committed) | by hand for the static values; the testnet deploy commands (testnet tickets 04, 05, 07) fill in the rest |
+| `mainnet` (gno.land mainnet `gnoland-1` ⇄ Sepolia) | `networks/mainnet.json` (committed) | as testnet; it reuses the testnet's Sepolia contracts (§ gno.land mainnet ⇄ Sepolia) |
 
 `SPECTRE_PROFILE=<file>` names a profile file directly (the network is still `SPECTRE_NETWORK`).
 The local stack (`make up|status|down`, `devnet.sh up|status|down`) runs with the devnet profile only.
@@ -125,6 +126,7 @@ The local stack (`make up|status|down`, `devnet.sh up|status|down`) runs with th
     "gnokey_password_file": null,          // null: empty password (devnet test keys); testnet: ~/.spectre-gno-testnet/gno.password
     "keys": [{ "name": "deployer", "address": "g1…" }, …],   // deployer, relayer, user: names in gnokey_home
     "clients": {},                         // name -> client id on gno, e.g. "ethereum": "spectre-1"
+    // optional (testnet.sh funding/fund targets per key, GNOT; defaults 150/60/40): "funding": { "deployer": 35, "relayer": 20, "user": 5 }
     // optional: "relayer": { "gas_limit": 600000000, "gas_fee": "1200000ugnot", "update_interval_seconds": 1800 }
     //   relayer-ethgno's gno txs: gas cap, fee at that cap (each tx pays it scaled to its simulated gas),
     //   and how often it advances the Ethereum client without packets (unset/0: only packets do);
@@ -157,7 +159,10 @@ The local stack (`make up|status|down`, `devnet.sh up|status|down`) runs with th
     "spectre_commit": "adc51026…",  // fast-ibc-gno commit the contracts were built from
     "keys": [{ "name": "deployer", "address": "0x…", "private_key_file": "/home/…/.spectre-gno-devnet/keys/eth-deployer.key" }, …], // deployer, user
     // testnet: { "name", "address", "keystore": "~/.spectre-gno-testnet/eth/sepolia-<name>.json", "password_file": "~/.spectre-gno-testnet/eth.password" }; deployer, relayer, user
-    "clients": {}   // name -> client id on Ethereum, e.g. "gno": "gnoland-1"
+    "clients": {},  // name -> client id on Ethereum, e.g. "gno": "gnoland-1"
+    // optional: "client_prefix": "gnoland1": the SpectreClient of gno client spectre-<n> is <prefix>-<n> (default gnoland);
+    //   mainnet's, since the Sepolia router it shares with the testnet already has Onyx's gnoland-0
+    // optional: "funding": { "deployer": 0.3, "relayer": 0.1, "user": 0.05 } (ETH; as gno.funding)
   },
   "setup_cache": {
     "eth_groth16": "/home/…/zk-bridge/.spectre-gno-cache/eth-groth16",  // relayer-ethgno's GROTH16_CACHE_DIR
@@ -384,6 +389,38 @@ path's `gno-to-eth-<digest>` directory aside and starts the gno scan at the clie
   fee to the gno sink. The dry run reads balances and simulates the gno sends; nothing is signed for
   Sepolia. Not swept: gno-side vouchers of Ethereum tokens (ledgers inside the transfer realm, which
   only sends them over IBC), vouchers held by keys outside the profile, and the deployers' own funds.
+
+## gno.land mainnet ⇄ Sepolia (`SPECTRE_NETWORK=mainnet`)
+
+A third profile, `networks/mainnet.json`, bridges gno.land mainnet (`gnoland-1`, gno v1.9.0, RPC
+`https://rpc.gno.land:443`, indexer `https://indexer.gno.land/graphql/query`, explorer
+`https://gno.land`) to Sepolia. Every testnet command above runs with `SPECTRE_NETWORK=mainnet`.
+**Real GNOT is at stake** ([`docs/security.md`](../docs/security.md#gnoland-mainnet--sepolia)). What differs:
+
+- **Separate local state:** secrets in `~/.spectre-gno-mainnet/` (gnokey home, `gno.password`,
+  `gnoland-1-<key>.mnemonic`, `eth/sepolia-relayer.json`, `eth.password`), run state (configs,
+  cursors, logs, binaries) in `~/.spectre-gno-mainnet-run/`, proverd on 127.0.0.1:37074. Run one
+  network's relayers per machine: relayer-ethgno peaks at ~11 GB.
+- **Sepolia is shared with the testnet:** the `/v3` contracts (router, ICS20, verifiers, tm2
+  modules, SPT) and the testnet's Sepolia `deployer` (admin) and `user` keystores in
+  `~/.spectre-gno-testnet/eth/`. `keys` keeps a keystore the profile already records and creates
+  only the missing Sepolia `relayer`: a key of its own, so its nonces never meet the testnet
+  relayer's. `clients` first grants it `RELAYER_ROLE` (the deployer's `grantRole(1, relayer, 0)` on
+  the AccessManager) when it lacks it. Never run `deploy-eth`, `retire` or `sweep` with the mainnet
+  profile: the contracts and the Sepolia user are the testnet's (`sweep` would empty the shared user).
+- **Client ids:** the gnoland-1 router numbers its clients from 0 (`spectre-0`), and
+  `ethereum.client_prefix` (`gnoland1`) names its SpectreClient `gnoland1-0`: the shared router's
+  `gnoland-0` is Onyx's.
+- **Namespace:** the deployer's address (what `keys` records), or a registered name.
+  `devnet/testnet.sh register nym-<name>` (before the first deploy) has the deployer register an
+  open-tier name (`nym-[a-z]{5,13}[0-9]{3}`, free today) in `r/sys/namereg/v0` and sets
+  `gno.namespace` once `r/sys/names` authorizes the deployer for it. gnoland-1 parks submissions as
+  Onyx does (inert policy, gpao): lint with v1.9.0 first (§ Testnet operations).
+- **Funding:** real GNOT; the profile's targets (`gno.funding`: deployer 60, relayer 30, user 10
+  GNOT; `ethereum.funding`: relayer 0.1 ETH) replace the testnet's. gnoland-1 has no faucet, and the
+  app shows none.
+- **Acceptance:** `TestBridgeAcceptance` with `SPECTRE_NETWORK=mainnet` sends 0.1 GNOT (and 0.05 to a
+  bad receiver) in place of 1 GNOT; SGT and SPT amounts are the testnet's.
 
 ## gno → Ethereum path (`devnet/gno-to-eth.sh`)
 

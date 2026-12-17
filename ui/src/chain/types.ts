@@ -252,6 +252,6 @@ export interface TestnetConfig {
   ethFirstBlock: number;
   /** Explorer base URLs: gnoweb (`$search&q=tx:…` / `block:…`, profile `gno.explorer`), Etherscan (`/tx/…`, `/block/…`, `ethereum.explorer`). */
   explorer: Record<ChainKey, string>;
-  /** The official faucet pages (profile `gno.faucet`, `ethereum.faucet`); the app holds no funded key. */
-  faucetUrl: Record<ChainKey, string>;
+  /** The official faucet pages (profile `gno.faucet`, `ethereum.faucet`; null: none, gno.land mainnet); the app holds no funded key. */
+  faucetUrl: Record<ChainKey, string | null>;
 }

@@ -325,6 +325,52 @@ The retired SMT realm (`r/<ns>/spectre/testing/mockgrc20`, first set) is a test 
   GNOT, SPT, SGT and their Sepolia vouchers to the deployers; gno-side SPT vouchers come back only
   through a return transfer, and the deployers keep their own funds.
 
+## gno.land mainnet ⇄ Sepolia
+
+The third profile (`networks/mainnet.json`, ticket `spectre-gno-mainnet/01`): the gno set on gno.land
+mainnet (`gnoland-1`, gno v1.9.0) under `gno.land/{p,r}/nym-trustless001/spectre/...`, the client pair gnoland-1
+`spectre-0` ⇄ Sepolia `gnoland1-0`, and the **testnet's Sepolia contracts** (router `0xbf0e…9cc5`,
+ICS20 `0x5abf…11b4`, verifiers, tm2 modules, SPT), which the two pairs share. Relayers run by the
+operators on one machine. **It is unaudited, and real GNOT is at stake: keep amounts small.**
+
+- **Real GNOT is escrowed against Sepolia vouchers.** GNOT (or any registered GRC20) sent from
+  gnoland-1 stays in the transfer realm's escrow on gnoland-1 for `gnoland1-0`, and an IBCERC20
+  voucher is minted on Sepolia, a testnet whose ETH is free. Whoever holds the voucher, or can make
+  the gnoland-1 side believe a Sepolia packet, releases that GNOT. So the escrow is exactly as safe
+  as each of these:
+  - *the Sepolia AccessManager admin* (the testnet's Sepolia `deployer`, a keystore in
+    `~/.spectre-gno-testnet/`, shared by both pairs): it can upgrade ICS26Router and ICS20Transfer
+    with no delay, so it can write any packet commitment on Sepolia, which the Ethereum client
+    realm on gnoland-1 then proves and the transfer realm honours, and so empty the escrow. It also
+    grants `RELAYER_ROLE` and replaces bucket verifiers;
+  - *the gnoland-1 router admin* (the gnoland-1 `deployer`): it sets the allow-list of `spectre-0`;
+  - *Sepolia's finality*: the Ethereum client realm follows Sepolia's sync committee. A testnet's
+    validators carry no economic stake comparable to mainnet's;
+  - *the circuits and their setups*: single-party Groth16 setups by the operators (no ceremony),
+    committee 512 for Sepolia and buckets 4/8/16 for gnoland-1's 17 validators (7 of the top
+    validators' signatures exceed 2/3 of the power; bucket 16 when one of them misses);
+  - *the code*: no audit of the realms, the light clients, the relayers or Spectre's contracts.
+- **Allow-lists:** `spectre-0` on gnoland-1 accepts relaying only from the gnoland-1 `relayer`
+  (`SPECTRE_NETWORK=mainnet devnet/testnet.sh allowlist-check`: the user is refused). On Sepolia,
+  `RELAYER_ROLE` is held by the testnet relayer and the mainnet relayer `0xD77A…DC69`: each could relay
+  either pair's packets (still only with valid proofs), and the role is per router, not per client.
+- **Namespace:** `nym-trustless001`, an open-tier name the deployer registered in `r/sys/namereg/v0`
+  (`r/sys/names` lets only the address that name resolves to deploy under it). The name is the
+  deployer's for as long as `r/sys/users` maps it there; deployed packages are immutable either way.
+- **Keys.** gnoland-1 `deployer` (namespace owner, router admin, creator of `spectre-0`), `relayer`
+  and `user` (test user) are in `~/.spectre-gno-mainnet/` (encrypted gnokey home, `gno.password`,
+  `gnoland-1-<key>.mnemonic`), with the Sepolia relayer keystore `eth/sepolia-relayer.json` and
+  `eth.password`; directory 700, files 600, never in a repository, log or argument. The Sepolia
+  deployer and user are the testnet's keystores. Run state is in `~/.spectre-gno-mainnet-run/`.
+- **Test tokens on a real chain:** SGT (`r/nym-trustless001/spectre/faucetgrc20`) is the same public faucet
+  token as on Onyx: anyone mints it, it has no value. SPT vouchers (`ibc/…`) on gnoland-1 are as
+  worthless as SPT. Their presence on gnoland-1 says nothing about value.
+- **Liveness:** if the relayers stop, a gnoland-1 send times out after the app's 1 h and is refunded
+  once a relayer delivers the timeout. Sends are refunded, never lost, while the clients stay within
+  their 14-day trusting period.
+- Never run `sweep`, `deploy-eth` or `retire` with the mainnet profile: the Sepolia user and the
+  contracts belong to the testnet too.
+
 ## Deviations from Spectre on AtomOne
 
 Behaviour: Spectre on AtomOne (ibc-go v10 core v2 with Spectre's native `spectre` module) and its

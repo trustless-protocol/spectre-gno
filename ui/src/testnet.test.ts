@@ -244,4 +244,15 @@ describe('explorer links, faucets and waits', () => {
     bad.gno.explorer = 'javascript:alert(1)';
     expect(() => testnetConfig(bad)).toThrow('gno.explorer');
   });
+
+  it('builds the gno.land mainnet config: no gno faucet, explorers gno.land and Etherscan', async () => {
+    const { readFileSync } = await import('node:fs');
+    const profile = JSON.parse(readFileSync(new URL('../../networks/mainnet.json', import.meta.url), 'utf8'));
+    expect(testnetConfig(profile)).toEqual({
+      gnoIndexer: 'https://indexer.gno.land/graphql/query', ethFirstBlock: 12349008,
+      explorer: { gno: 'https://gno.land', eth: 'https://sepolia.etherscan.io' },
+      faucetUrl: { gno: null, eth: 'https://cloud.google.com/application/web3/faucet/ethereum/sepolia' },
+    });
+    expect(() => testnetConfig({ ...profile, gno: { ...profile.gno, faucet: 'http://faucet' } })).toThrow('gno.faucet');
+  });
 });
