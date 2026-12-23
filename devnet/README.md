@@ -54,6 +54,128 @@ Also docker compose, `jq`, `curl`, Foundry (`forge`, `cast`; tested with 1.8.5),
 and admits them in a new genesis; `up` makes ed25519 keys and limits the genesis to ed25519
 (`consensus_params.Validator`, as on Onyx), the only kind Spectre's prover proves.
 
+## Local stack: `make up` in detail
+
+Moved from the top-level README. Sibling checkouts and tools: README § Develop.
+
+### One command (`make up`, `make status`, `make down`)
+
+`make` runs `devnet/stack.sh`, which composes the harness steps below:
+
+| Target | Does |
+|---|---|
+| `make up` | `devnet.sh up`, `gno-to-eth.sh setup`, `eth-to-gno.sh setup`, `gno-to-eth.sh start` (proverd + relayer), `eth-to-gno.sh start`, then the web app: `npm ci` (first time), `npm run build` (when sources changed), the signer server and `vite preview` of the build, both under the same supervisor as the relayers. Ends with `make status` and the app URL |
+| `make status` | chains (validators, heights, containers), the five supervised daemons, the app and the signer API; every probe has a connect timeout; exit 1 if anything is down |
+| `make down` | stops the app, signer, relayers and proverd, then `devnet.sh down` (stops the gno validators and compose project `spectre-gno-eth` only, deletes both chains' state and the devnet profile) |
+
+`up` on a running stack checks it and changes nothing (2–8 s: it waits until both chains have
+advanced). From nothing it takes 15–17 min (measured 891 s, 892 s and 1019 s): a few minutes for the
+devnets, ~10 min waiting for the fresh Ethereum chain's first usable checkpoint (sync committee
+period 2) before the client pair exists, then the relayers and the app. Partial
+stacks are completed: a stopped daemon is started again, and a relayer whose client pair setup had
+to replace is restarted. After a reboot (gno validators gone, Teku's keystore `.lock` files left
+behind, Ethereum not advancing, stale pid files) `up` finds the devnet stale and recreates it: a
+devnet is stale when its state exists but a gno validator is not running or either chain does not
+advance within 30 s. Pid files count only when their process is still the one started (a gnoland or
+a supervisor loop), so a pid reused after a reboot is never taken for ours or killed.
+
+`PROVE_LOCK` (default `/tmp/prove.lock`) serializes the Groth16 proofs. Logs: `~/.spectre-gno-devnet/logs/`
+(`proverd`, `gno-to-eth`, `eth-to-gno`, `signer`, `app`). A recreated devnet starts with new chains:
+reload the page; the app's transfer history is read from the chains (its local-storage scan cache is
+dropped when a chain's first block differs).
+
+| Port (127.0.0.1) | Service |
+|---|---|
+| 37173 | web app (`UI_PORT`), proxies `/api` and `/rpc` to the signer |
+| 37180 | signer server (`SIGNER_PORT`) |
+| 37072 | proverd (`PROVER_PORT`) |
+| 27657–27660, 27670–27673 | gno RPC, p2p of val0–val3 |
+| 28545, 25051 | Ethereum execution RPC, beacon API |
+
+All outside the ranges Windows reserves under WSL mirrored networking (49727–49826, 50000–50359,
+65044–65143 here; `netsh.exe int ipv4 show excludedportrange protocol=tcp`).
+
+### Step by step
+
+```sh
+export GOMAXPROCS=4 GOFLAGS=-p=2 GOMEMLIMIT=3GiB   # the machine is shared; keep builds small
+export PROVE_LOCK=/tmp/prove.lock                  # serializes Groth16 proofs machine-wide (flock)
+
+devnet/devnet.sh up            # both devnets, Spectre's contracts, ~/.spectre-gno-devnet/profile.json (~4.5 min fresh, ~9 s if up)
+devnet/gno-to-eth.sh setup     # gno realms, tm2 SpectreClient modules, relayer build
+devnet/eth-to-gno.sh setup     # Ethereum client of gno + its SpectreClient counterparty (the client pair)
+devnet/gno-to-eth.sh start     # proverd + gno->eth relayer, supervised (restart on exit)
+devnet/eth-to-gno.sh start     # eth->gno relayer with its in-process prover, supervised
+devnet/devnet.sh status        # chains + daemons; logs in ~/.spectre-gno-devnet/logs
+
+# the acceptance test runs setup and start itself (and stops what it started)
+cd e2e && go test -count=1 -v -run TestBridgeAcceptance -timeout 30m .
+# timeouts: one transfer each way expires while its relayer is stopped and is refunded
+cd e2e && go test -count=1 -v -run TestTimeoutRefund -timeout 30m .
+# durable relayers: SIGKILL both relayers with packets in flight, each packet settles exactly once
+cd e2e && go test -count=1 -v -run TestRelayerRestart -timeout 30m .
+# faucet tokens (fresh accounts claim, a second claim is refused) and the GRC20 gno -> Ethereum, an
+# error ack refunded, the voucher back
+cd e2e && go test -count=1 -v -run 'TestFaucets|TestGRC20Transfer' -timeout 30m .
+# the whole suite: devnet checks, each direction alone, the acceptance test, timeouts, restarts, GRC20
+cd e2e && go test -count=1 -v -timeout 90m ./...
+# seam 2, the browser: Playwright drives the app the stack serves (starts any relayer that is down)
+cd ui && npm run e2e:install   # once: chromium (and NSS on Ubuntu) into ui/node_modules
+cd ui && npm run e2e
+
+devnet/gno-to-eth.sh stop; devnet/eth-to-gno.sh stop
+devnet/devnet.sh down          # deletes both chains' state and the devnet profile
+```
+
+`TestBridgeAcceptance` sends ugnot gno → Ethereum and an ERC20 Ethereum → gno, plus one transfer
+each way to a receiver that is not an address on the other chain; sends both vouchers back home
+once they exist; and waits until every packet commitment is cleared on its sender chain. It then
+checks that every balance is back where it started (escrows, vouchers, the ERC20 sender) and that
+the returned ugnot reached its gno receiver. Ethereum finality dominates its runtime: 7.5–9 min on
+a running devnet (about 1 min setup, 6–7.5 min from the sends until every acknowledgement is
+back), about 17 min right after `devnet.sh up` (setup waits ~10 min for the fresh Ethereum chain to
+reach sync committee period 2 before it can create the client pair). Run the e2e suites one at a time
+(`flock -o <lock>` around each): they share the test accounts and the relayers. Fast loops:
+`cd gno && gno test ./p/spectre/... ./r/spectre/...` (realms on captured fixtures) and, in
+Spectre, `forge test --match-path 'test/light-clients/spectre/*'` and
+`cd relayer && go test ./chain/gno/ ./cmd/...`.
+
+### Runtimes
+
+Measured in the MVP acceptance run (M09): `make down`, `make up` from nothing, then both seams once
+each on that stack, relayers running under the stack's supervisor.
+
+| Step | Time |
+|---|---|
+| `make down` | 7 s |
+| `make up` from nothing | 891 s (~10 min of it waiting for Ethereum sync committee period 2) |
+| Go e2e, whole suite (`go test ./...` in `e2e/`) | 1413 s (~24 min; `go test` reports it, includes the suite's `devnet.sh up` check) |
+| `TestBridgeAcceptance` | 435 s (sends to every ack back: 6m32s) |
+| `TestRelayerRestart` | 414 s (each SIGKILL restarted in 1.5 s; settled 5m45s after the sends) |
+| `TestTimeoutRefund` | 315 s (gno → Ethereum 197 s, Ethereum → gno 102 s) |
+| `TestEthereumToGnoTransfer` / `TestGnoToEthereumTransfer` | 198 s / 36 s |
+| devnet checks (`TestGnoDevnet`, `TestEthereumDevnet`, `TestEthereumLightClient`) | 7 s |
+| Playwright, whole suite (`npm run e2e` in `ui/`) | 14.9 min, 4 passed |
+| `journey.spec.ts` (the guided demo path, history after reload and in a fresh profile) | 6.1 min |
+| `eth-to-gno.spec.ts` (refusals, error ack refunded, both return trips) / `gno-to-eth.spec.ts` / `balances-faucet.spec.ts` | 6.2 min / 2.5 min / 11 s |
+| unit: `npm test` (ui) / `gno test` (realms) / relayer `go test` / forge (Spectre light clients) | 1 s / 12 s / 143 s / 55 s (cached build) |
+
+### Resources
+
+| Component | Memory |
+|---|---|
+| 4 gnoland validators | ~3 GB together |
+| Ethereum devnet (geth, one Teku beacon node, Teku validator client) | ~760 MiB |
+| proverd (N=4 keys loaded; a proof ~7 s) | ~0.6–0.8 GB idle, 2.6 GB peak measured |
+| relayer-ethgno (in-process step/committee-keys prover; a proof ~1–2 s) | 3.1 GB peak measured |
+| signer server + `vite preview` (the app) | ~120 MiB each |
+| setup cache on disk | ~1.4 GB (`../.spectre-gno-cache`) |
+
+With `PROVE_LOCK` set only one Groth16 proof runs at a time; `gno-to-eth.sh start` and each
+in-process proof also wait for 5 GB of available memory. Plan for about 8 GB free (beyond the
+chains) while both relayers run. Never compile or prove the
+circuits at committee or bucket size 64 or more on a laptop.
+
 ## State and ports
 
 All state lives in `$SPECTRE_DEVNET_DIR` (default `~/.spectre-gno-devnet`):

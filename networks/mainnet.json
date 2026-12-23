@@ -19,7 +19,7 @@
     "relayer": {
       "gas_limit": 600000000,
       "gas_fee": "1200000ugnot",
-      "update_interval_seconds": 1800
+      "update_interval_seconds": 7200
     },
     "funding": {
       "deployer": 60,
